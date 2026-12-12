@@ -1,12 +1,12 @@
 (()=>{
-const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s), $=s=>[...document.querySelectorAll(s)], esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
 const safeRead=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v??f}catch(_){return f}};
 const bank=window.ACADEMY_QUIZZES||{}, lessons=window.ACADEMY_CURRICULUM||{};
-let currentKey=null,qi=0,score=0,answered=false;
+let currentKey=null,qi=0,score=0,answered=false,started=false,finished=false;
 function renderLesson(key){
  const d=lessons[key]; if(!d)return;
- currentKey=key; qi=0;score=0;answered=false;
+ currentKey=key; qi=0;score=0;answered=false;started=false;finished=false;
  $('#lessonTitle').textContent=d.title;
  const sections=d.sections.map((s,i)=>'<section class="deep-section"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></section>').join('');
  const q=(bank[key]||[]);
@@ -38,14 +38,16 @@ paths:['ماتریس مجاورت یک گراف سه‌رأسی را بساز و
 sorting:['Merge Sort را روی ۸ عدد اجرا و درخت تقسیم و ادغام را رسم کن.','بهترین و بدترین حالت Insertion Sort را با تعداد مقایسه تحلیل کن.','Quick Sort چه زمانی به Θ(n²) می‌رسد؟ یک ورودی نمونه بساز.'],
 exam:['یک پاسخ کامل برای سؤال BFS بنویس: ایده، شبه‌کد، اجرا، صحت و پیچیدگی.','یک BST و یک Heap را از یک مجموعه اعداد بساز و تفاوت قواعد را توضیح بده.','برای یک الگوریتم، زمان و حافظه را جداگانه تحلیل کن و فرض‌ها را بنویس.']
 };
-function showQuizIntro(){const q=bank[currentKey]||[];$('#deepQuizCount').textContent=q.length?'۰۱ / '+fa(q.length):'تمرین ندارد';$('#deepQuizQuestion').innerHTML='<p>این آزمون '+fa(q.length)+' سؤال چهارگزینه‌ای دارد. پس از هر پاسخ، دلیل گزینهٔ درست نمایش داده می‌شود.</p>';$('#deepQuizFeedback').textContent='';$('#deepQuizNext').textContent='شروع آزمون';}
+function showQuizIntro(){started=false;finished=false;const q=bank[currentKey]||[];$('#deepQuizCount').textContent=q.length?'۰۱ / '+fa(q.length):'تمرین ندارد';$('#deepQuizQuestion').innerHTML='<p>این آزمون '+fa(q.length)+' سؤال چهارگزینه‌ای دارد. پس از هر پاسخ، دلیل گزینهٔ درست نمایش داده می‌شود.</p>';$('#deepQuizFeedback').textContent='';$('#deepQuizNext').textContent='شروع آزمون';}
 function quizNext(){
  const q=bank[currentKey]||[]; if(!q.length)return;
- if(answered){qi++;answered=false}
- if(qi>=q.length){$('#deepQuizQuestion').innerHTML='<h4>پایان آزمون</h4><p>امتیاز: '+fa(score)+' از '+fa(q.length)+'</p>';$('#deepQuizFeedback').textContent='نتیجه روی همین دستگاه ذخیره شد.';let all=safeRead('algoQuizScores',{});all[currentKey]={score:score,total:q.length};localStorage.setItem('algoQuizScores',JSON.stringify(all));$('#deepQuizNext').textContent='آزمون دوباره';qi=0;score=0;answered=true;return}
- const item=q[qi];$('#deepQuizCount').textContent=fa(qi+1)+' / '+fa(q.length);
+ if(finished){qi=0;score=0;answered=false;started=true;finished=false}
+ else if(!started){started=true}
+ else {qi++}
+ if(qi>=q.length){finished=true;$('#deepQuizQuestion').innerHTML='<h4>پایان آزمون</h4><p>امتیاز: '+fa(score)+' از '+fa(q.length)+'</p>';$('#deepQuizFeedback').textContent='نتیجه روی همین دستگاه ذخیره شد.';let all=safeRead('algoQuizScores',{});all[currentKey]={score:score,total:q.length};localStorage.setItem('algoQuizScores',JSON.stringify(all));$('#deepQuizNext').textContent='آزمون دوباره';return}
+ answered=false;const item=q[qi];$('#deepQuizCount').textContent=fa(qi+1)+' / '+fa(q.length);
  $('#deepQuizQuestion').innerHTML='<h4>'+esc(item[0])+'</h4><div class="deep-options">'+item[1].map((x,i)=>'<button type="button" data-choice="'+i+'">'+esc(x)+'</button>').join('')+'</div>';
- $('#deepQuizFeedback').textContent='';$('#deepQuizNext').textContent='رد کردن سؤال';
+ $('#deepQuizFeedback').textContent='';$('#deepQuizNext').textContent=qi===q.length-1?'نمایش نتیجه':'سؤال بعدی';
  $$('#deepQuizQuestion [data-choice]').forEach(b=>b.addEventListener('click',()=>{
   if(answered)return;answered=true;const chosen=+b.dataset.choice,correct=item[2];
   if(chosen===correct)score++;
