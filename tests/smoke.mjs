@@ -83,6 +83,7 @@ assert.ok(read('academy.js').includes('a=out.reverse()'),'Heap Sort must return 
 assert.ok(read('academy.js').includes('const costTable='),'Matrix-chain cost table is missing');
 assert.ok(read('academy.js').includes('مشاهدهٔ مراحل تغییر آرایه'),'Sorting step trace is missing');
 assert.ok(read('app.js').includes("$('#bstDelete')"),'BST delete handler missing');
+assert.ok(read('app.js').includes('function deleteBST'),'BST deletion algorithm is missing');
 
 assert.ok(html.includes('id="installAppBtn"')&&html.includes('id="installStatus"'),'PWA installation guide controls are missing');
 assert.ok(read('app.js').includes('beforeinstallprompt')&&read('app.js').includes("appinstalled"),'PWA install prompt handling is missing');

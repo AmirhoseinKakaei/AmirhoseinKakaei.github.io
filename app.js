@@ -34,6 +34,21 @@ $('#diskCount').addEventListener('change',resetHanoi);$('#hanoiReset').addEventL
 let bst=null;
 function insertNode(root,v){if(!root)return {v,left:null,right:null};if(v<root.v)root.left=insertNode(root.left,v);else if(v>root.v)root.right=insertNode(root.right,v);return root}
 function inorder(n,a=[]){if(n){inorder(n.left,a);a.push(n.v);inorder(n.right,a)}return a}function preorder(n,a=[]){if(n){a.push(n.v);preorder(n.left,a);preorder(n.right,a)}return a}function postorder(n,a=[]){if(n){postorder(n.left,a);postorder(n.right,a);a.push(n.v)}return a}
+function deleteBST(root,v){
+ if(!root)return null;
+ if(v<root.v)root.left=deleteBST(root.left,v);
+ else if(v>root.v)root.right=deleteBST(root.right,v);
+ else{
+  if(!root.left)return root.right;
+  if(!root.right)return root.left;
+  let successor=root.right;
+  while(successor.left)successor=successor.left;
+  root.v=successor.v;
+  root.right=deleteBST(root.right,successor.v);
+ }
+ return root;
+}
+
 function drawBST(){const canvas=$('#bstCanvas');if(!bst){canvas.innerHTML='<div class="empty-state">برای ساخت درخت، چند عدد وارد کن.</div>';$('#bstOrder').textContent='—';return}let nodes=[],edges=[];function walk(n,depth=0,x=0,min=-1,max=1){if(!n)return;nodes.push({v:n.v,x,y:depth});if(n.left){edges.push([{x,y:depth},{x:(min+x)/2,y:depth+1}]);walk(n.left,depth+1,(min+x)/2,min,x)}if(n.right){edges.push([{x,y:depth},{x:(x+max)/2,y:depth+1}]);walk(n.right,depth+1,(x+max)/2,x,max)}}walk(bst);let maxDepth=Math.max(...nodes.map(n=>n.y),1),w=600,h=(maxDepth+1)*75+30;let svg='<svg class="tree-svg" viewBox="0 0 '+w+' '+h+'">';edges.forEach(e=>{let x1=300+e[0].x*260,y1=35+e[0].y*75,x2=300+e[1].x*260,y2=35+e[1].y*75;svg+='<line class="edge" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/>'});nodes.forEach(n=>{svg+='<circle class="node-circle" cx="'+(300+n.x*260)+'" cy="'+(35+n.y*75)+'" r="20"/><text class="node-text" x="'+(300+n.x*260)+'" y="'+(35+n.y*75)+'">'+n.v+'</text>'});svg+='</svg>';canvas.innerHTML=svg;$('#bstOrder').textContent='پیش‌وند: '+preorder(bst).join('، ')+' | میان‌وند: '+inorder(bst).join('، ')+' | پس‌وند: '+postorder(bst).join('، ')}
 $('#bstInsert').addEventListener('click',()=>{const v=+$('#bstValue').value;if(!$('#bstValue').value)return;bst=insertNode(bst,v);$('#bstStatus').textContent='عدد '+fa(v)+' درج شد.';$('#bstValue').value='';drawBST()});
 $('#bstSearch').addEventListener('click',()=>{const v=+$('#bstValue').value;let n=bst;while(n&&n.v!==v)n=v<n.v?n.left:n.right;$('#bstStatus').textContent=n?'عدد '+fa(v)+' در درخت وجود دارد.':'این عدد در درخت پیدا نشد.'});
