@@ -81,14 +81,14 @@ assert.ok(read('academy.js').includes('function startMockExam')&&read('academy.j
 assert.ok(read('styles.css').includes('.mock-exam-options'),'Comprehensive exam styling is missing');
 
 for(const key of lessonKeys)for(const q of quizzes[key]){assert.ok(q[3]&&q[3].length>10,key+' has a question without a useful explanation');assert.equal(new Set(q[1]).size,4,key+' has duplicate answer options');}
-const staticIds=[...html.matchAll(/\\bid="([^"]+)"/g)].map(x=>x[1]);
+const staticIds=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
 assert.equal(new Set(staticIds).size,staticIds.length,'HTML contains duplicate element IDs');
 const manifest=JSON.parse(read('manifest.json'));
 assert.equal(manifest.lang,'fa','PWA language must be Persian');
 assert.equal(manifest.dir,'rtl','PWA direction must be right-to-left');
 assert.equal(manifest.display,'standalone','PWA must support standalone display');
 assert.ok(html.includes('user-scalable=yes')&&html.includes('maximum-scale=5'),'Mobile pinch zoom must remain enabled');
-assert.ok(!/(?:src|href)="https?:\\/\\//.test(html),'The site must not require external scripts, styles or images');
-assert.equal((html.match(/<section\\b/g)||[]).length,(html.match(/<\\/section>/g)||[]).length,'HTML section tags must be balanced');
+assert.ok(!/(?:src|href)="https?:\/\//.test(html),'The site must not require external scripts, styles or images');
+assert.equal((html.match(/<section\b/g)||[]).length,(html.match(/<\/section>/g)||[]).length,'HTML section tags must be balanced');
 
 console.log('PASS: '+lessonKeys.length+' chapters; '+lessonKeys.reduce((n,k)=>n+quizzes[k].length,0)+' MCQs; '+lessonKeys.reduce((n,k)=>n+written[k].length,0)+' worked written exercises; lessons, scripts, BST control and offline cache verified.');
