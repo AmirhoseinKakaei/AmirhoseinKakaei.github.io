@@ -84,7 +84,7 @@ try {
     await page.locator('#mockExamNext').click();
   }
   await page.waitForSelector('#mockExamResult:not(.hidden)');
-  assert.equal(await page.locator('#mockExamReview details').count(),30,'پاسخ‌نامهٔ تشریحی همهٔ ۳۰ سؤال نمایش داده نشد');
+  assert.equal(await page.locator('.mock-exam-review details').count(),30,'پاسخ‌نامهٔ تشریحی همهٔ ۳۰ سؤال نمایش داده نشد');
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('algoMockExamHistory')).length>0),true,'سابقهٔ آزمون جامع ذخیره نشد');
 
   await page.locator('#extraLabs').scrollIntoViewIfNeeded();
