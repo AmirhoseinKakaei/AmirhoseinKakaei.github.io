@@ -71,3 +71,19 @@
 .beginner-notes label{display:block;color:#d8c8ff;font-size:12px;margin-bottom:8px}
 .beginner-notes textarea{width:100%;resize:vertical;min-height:75px;background:#17142b;border:1px solid #51466f;border-radius:8px;color:#f4f1ff;padding:10px;font:inherit;font-size:12px;line-height:2}
 #beginnerNoteStatus{display:block;color:#79d9b6;font-size:10px;margin-top:7px}
+
+/* بانک تمرین تشریحی: پاسخ‌ها بازشونده و مناسب نمایش موبایل */
+.written-prompts{margin-top:24px;padding:clamp(14px,3vw,24px);border:1px solid rgba(169,138,255,.24);border-radius:20px;background:linear-gradient(145deg,rgba(42,31,69,.72),rgba(20,18,34,.88))}
+.written-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.written-heading h3{margin:0 0 6px}
+.written-heading p{margin:0;color:var(--muted,#aaa)}
+.written-solution{margin:10px 0;border:1px solid rgba(169,138,255,.2);border-radius:14px;background:rgba(255,255,255,.025);overflow:hidden}
+.written-solution summary{cursor:pointer;list-style:none;padding:14px 16px;line-height:1.9;font-weight:600}
+.written-solution summary::-webkit-details-marker{display:none}
+.written-solution summary:before{content:"＋";display:inline-grid;place-items:center;width:25px;height:25px;margin-left:9px;border-radius:8px;background:rgba(169,138,255,.16);color:#cbbaff}
+.written-solution[open] summary:before{content:"−"}
+.written-solution summary span{display:inline-block;margin-left:7px;color:#cbbaff;font-size:.82em;white-space:nowrap}
+.written-answer{padding:4px 18px 16px;border-top:1px solid rgba(169,138,255,.15);line-height:2.05;color:var(--text,#eee)}
+.written-answer b{display:block;margin:10px 0;color:#9ce7dc}
+.written-answer p{margin:0;white-space:normal}
+@media(max-width:600px){.written-heading{align-items:flex-start}.written-heading button{width:100%}.written-solution summary{padding:12px;font-size:.94rem}.written-answer{padding:4px 13px 14px}}
