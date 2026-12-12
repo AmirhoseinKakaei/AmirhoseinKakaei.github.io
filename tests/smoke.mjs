@@ -34,7 +34,7 @@ assert.deepEqual(Object.keys(quizzes).sort(),lessonKeys,'Every chapter must have
 assert.deepEqual(Object.keys(beginner).sort(),lessonKeys,'Every chapter must have a beginner-first lesson');
 assert.deepEqual(Object.keys(written).sort(),lessonKeys,'Every chapter must have written exercises');
 for(const key of lessonKeys){
-  assert.ok(beginner[key].steps.length>=3,key+' needs beginner teaching steps');
+  assert.ok(beginner[key].steps.length>=8,key+' needs at least eight beginner teaching steps');
   for(const [index,step] of beginner[key].steps.entries())assert.ok(step.title&&step.story&&step.action&&step.why&&step.result&&step.check&&step.answer,key+' beginner step '+index+' is incomplete');
   assert.ok(lessons[key].sections.length>=9, key+' needs at least nine detailed teaching sections');
   assert.ok(lessons[key].sections.slice(-4).every(s=>s[1].length>=180),key+' expanded worked-example section is too short');
