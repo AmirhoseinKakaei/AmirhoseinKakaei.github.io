@@ -21,6 +21,11 @@ vm.runInNewContext(read('beginner-lessons.js'),beginnerContext);
 vm.runInNewContext(read('beginner-lessons-extra.js'),beginnerContext);
 const beginner=beginnerContext.window.ACADEMY_BEGINNER;
 const lessons=curriculumContext.window.ACADEMY_CURRICULUM;
+
+const deepContext={window:{ACADEMY_CURRICULUM:lessons}};
+vm.runInNewContext(read('deep-lessons-extra.js'),deepContext);
+for(const key of lessonKeys)assert.ok(lessons[key].sections.length>=9,key+' does not include the expanded deep lesson layer');
+
 const quizzes=quizContext.window.ACADEMY_QUIZZES;
 for(const [k,v] of Object.entries(extraContext.window.ACADEMY_QUIZZES_EXTRA))quizzes[k].push(...v);
 const lessonKeys=Object.keys(lessons).sort();
@@ -49,17 +54,18 @@ assert.equal(new Set(writtenQuestionTexts).size,writtenQuestionTexts.length,'Wri
 
 const lessonButtons=[...html.matchAll(/data-lesson="([^"]+)"/g)].map(x=>x[1]);
 for(const key of lessonButtons)assert.ok(lessons[key],'Missing lesson content for '+key);
-for(const file of ['app.js','curriculum.js','beginner-lessons.js','beginner-lessons-extra.js','question-bank.js','question-bank-extra.js','written-exercises.js','written-exercises-extra.js','academy.js']){
+for(const file of ['app.js','curriculum.js','deep-lessons-extra.js','beginner-lessons.js','beginner-lessons-extra.js','question-bank.js','question-bank-extra.js','written-exercises.js','written-exercises-extra.js','academy.js']){
   assert.ok(html.includes('src="'+file+'"'),'HTML does not load '+file);
   assert.ok(fs.existsSync(file),'Missing script '+file);
   assert.doesNotThrow(()=>new Function(read(file)),file+' syntax error');
 }
 assert.doesNotThrow(()=>new Function(read('sw.js')),'Service worker syntax error');
 const sw=read('sw.js');
-for(const file of ['index.html','styles.css','app.js','curriculum.js','beginner-lessons.js','beginner-lessons-extra.js','question-bank.js','question-bank-extra.js','written-exercises.js','written-exercises-extra.js','academy.js','manifest.json','assets/icon.svg','assets/icon-192.png','assets/icon-512.png']) {
+for(const file of ['index.html','styles.css','app.js','curriculum.js','deep-lessons-extra.js','beginner-lessons.js','beginner-lessons-extra.js','question-bank.js','question-bank-extra.js','written-exercises.js','written-exercises-extra.js','academy.js','manifest.json','assets/icon.svg','assets/icon-192.png','assets/icon-512.png']) {
   assert.ok(sw.includes("'./"+file+"'"),'Offline cache missing '+file);
   assert.ok(fs.existsSync(file),'Missing offline asset '+file);
 }
+assert.ok(html.includes('src="deep-lessons-extra.js"'),'HTML does not load deep lesson expansion');
 assert.ok(html.includes('src="beginner-lessons.js"'),'HTML does not load beginner lessons');
 assert.ok(read('academy.js').includes('function beginnerVisual'),'Educational diagrams are missing');
 assert.ok(read('academy.js').includes('<div class="beginner-visual">\'+beginnerVisual(key)+\'</div>'),'Beginner diagrams are not rendered in the lesson');
