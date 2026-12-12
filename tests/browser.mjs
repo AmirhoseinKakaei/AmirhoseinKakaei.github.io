@@ -35,6 +35,17 @@ try {
   await page.locator('#lessonClose').click();
   await page.waitForFunction(()=>document.querySelector('#lessonModal').classList.contains('hidden'));
 
+  const chapterKeys=await page.locator('.open-lesson').evaluateAll(buttons=>buttons.map(button=>button.dataset.lesson));
+  assert.equal(chapterKeys.length,12,'دکمهٔ ورود به هر ۱۲ فصل باید وجود داشته باشد');
+  for(const key of chapterKeys){
+    await page.locator('.open-lesson[data-lesson="'+key+'"]').click();
+    await page.waitForSelector('#lessonModal:not(.hidden)');
+    assert.ok(await page.locator('.deep-section').count()>=9,'بخش‌های درس برای فصل '+key+' ناقص است');
+    assert.ok(await page.locator('.written-solution').count()>=25,'تمرین‌های تشریحی فصل '+key+' ناقص است');
+    await page.locator('#lessonClose').click();
+    await page.waitForFunction(()=>document.querySelector('#lessonModal').classList.contains('hidden'));
+  }
+
   await page.locator('.lab-tab[data-lab="hanoi"]').click();
   await page.locator('#hanoiNext').click();
   assert.ok((await page.locator('#hanoiCounter').textContent()).includes('۱'),'شبیه‌ساز هانوی حرکت را اجرا نکرد');
@@ -69,6 +80,47 @@ try {
   assert.ok(await page.locator('#mockExamQuestion [data-mock-choice].selected').count()===1,'ثبت پاسخ آزمون جامع کار نمی‌کند');
   assert.ok(await page.locator('#mockExamPrev').isDisabled(),'سؤال قبلی در سؤال اول باید غیرفعال باشد');
   await page.locator('#mockExamNext').click();
+
+  await page.locator('#extraLabs').scrollIntoViewIfNeeded();
+  await page.locator('#runGraph').click();
+  assert.ok((await page.locator('#graphResult').textContent()).includes('ترتیب بازدید'),'پیمایش BFS اجرا نشد');
+  await page.locator('#graphMethod').selectOption('dfs');
+  await page.locator('#runGraph').click();
+  assert.ok((await page.locator('#graphResult').textContent()).includes('ترتیب بازدید'),'پیمایش DFS اجرا نشد');
+
+  await page.locator('.extra-tabs button[data-tool="heap"]').click();
+  await page.locator('#heapValue').fill('42');
+  await page.locator('#heapAdd').click();
+  assert.ok((await page.locator('#heapView').textContent()).includes('۴۲'),'درج Max-Heap اجرا نشد');
+  await page.locator('#heapPop').click();
+  assert.ok((await page.locator('#heapView').textContent()).includes('Heap خالی است'),'حذف بیشینه از Heap اجرا نشد');
+
+  await page.locator('.extra-tabs button[data-tool="matrix"]').click();
+  await page.locator('#matrixSolve').click();
+  assert.ok((await page.locator('#matrixResult').textContent()).includes('۴۵۰۰'),'محاسبهٔ زنجیرهٔ ماتریس اجرا نشد');
+
+  await page.locator('.extra-tabs button[data-tool="mst"]').click();
+  await page.locator('#mstRun').click();
+  assert.ok((await page.locator('#mstResult').textContent()).includes('وزن کل'),'الگوریتم Kruskal اجرا نشد');
+  await page.locator('#mstMethod').selectOption('prim');
+  await page.locator('#mstRun').click();
+  assert.ok((await page.locator('#mstResult').textContent()).includes('وزن کل'),'الگوریتم Prim اجرا نشد');
+
+  await page.locator('.extra-tabs button[data-tool="paths"]').click();
+  await page.locator('#pathRun').click();
+  assert.ok((await page.locator('#pathResult').textContent()).includes('تعداد راه‌پیمایی‌های دقیقاً'),'شمارش مسیر با توان ماتریس اجرا نشد');
+
+  await page.locator('.extra-tabs button[data-tool="list"]').click();
+  await page.locator('#listValue').fill('7');
+  await page.locator('#listAdd').click();
+  assert.ok((await page.locator('#listView').textContent()).includes('۷'),'افزودن گره به لیست پیوندی اجرا نشد');
+  await page.locator('#listValue').fill('7');
+  await page.locator('#listDelete').click();
+  assert.ok((await page.locator('#listView').textContent()).includes('مقدار حذف شد'),'حذف گره از لیست پیوندی اجرا نشد');
+
+  await page.locator('.extra-tabs button[data-tool="sort"]').click();
+  await page.locator('#sortRun').click();
+  assert.ok((await page.locator('#sortResult').textContent()).includes('خروجی مرتب'),'آزمایشگاه مرتب‌سازی اجرا نشد');
 
   const registration=await page.evaluate(async()=>!!(await navigator.serviceWorker.ready).active);
   assert.ok(registration,'Service Worker فعال نشد');
