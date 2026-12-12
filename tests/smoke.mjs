@@ -24,20 +24,20 @@ for(const key of lessonKeys){
   for(const [index,step] of beginner[key].steps.entries())assert.ok(step.title&&step.story&&step.action&&step.why&&step.result&&step.check&&step.answer,key+' beginner step '+index+' is incomplete');
   assert.ok(lessons[key].sections.length>=5, key+' needs at least five teaching sections');
   assert.ok(lessons[key].example && lessons[key].trap && lessons[key].complexity,key+' is missing an example, exam trap or complexity note');
-  assert.ok(quizzes[key].length>=20,key+' needs at least twenty quiz questions');\n  assert.ok(written[key].length>=8,key+' needs at least eight worked written exercises');\n  for(const [i,x] of written[key].entries())assert.ok(x[0]&&x[1]&&x[1].length>40,key+' written exercise '+i+' needs a worked solution');
+  assert.ok(quizzes[key].length>=20,key+' needs at least twenty quiz questions');\n  assert.ok(written[key].length>=20,key+' needs at least twenty worked written exercises');\n  for(const [i,x] of written[key].entries())assert.ok(x[0]&&x[1]&&x[1].length>40,key+' written exercise '+i+' needs a worked solution');
   for(const q of quizzes[key]) { assert.equal(q[1].length,4,key+' has a malformed multiple-choice question'); assert.ok(Number.isInteger(q[2]) && q[2]>=0 && q[2]<4,key+' has an invalid answer index'); }
   assert.ok(lessons[key].sections.every(s=>s.length===2),key+' has a malformed lesson section');
 }
 const lessonButtons=[...html.matchAll(/data-lesson="([^"]+)"/g)].map(x=>x[1]);
 for(const key of lessonButtons)assert.ok(lessons[key],'Missing lesson content for '+key);
-for(const file of ['app.js','curriculum.js','beginner-lessons.js','question-bank.js','question-bank-extra.js','written-exercises.js','academy.js']){
+for(const file of ['app.js','curriculum.js','beginner-lessons.js','question-bank.js','question-bank-extra.js','written-exercises.js','written-exercises-extra.js','academy.js']){
   assert.ok(html.includes('src="'+file+'"'),'HTML does not load '+file);
   assert.ok(fs.existsSync(file),'Missing script '+file);
   assert.doesNotThrow(()=>new Function(read(file)),file+' syntax error');
 }
 assert.doesNotThrow(()=>new Function(read('sw.js')),'Service worker syntax error');
 const sw=read('sw.js');
-for(const file of ['index.html','styles.css','app.js','curriculum.js','beginner-lessons.js','question-bank.js','question-bank-extra.js','written-exercises.js','academy.js','manifest.json','assets/icon.svg']) {
+for(const file of ['index.html','styles.css','app.js','curriculum.js','beginner-lessons.js','question-bank.js','question-bank-extra.js','written-exercises.js','written-exercises-extra.js','academy.js','manifest.json','assets/icon.svg']) {
   assert.ok(sw.includes("'./"+file+"'"),'Offline cache missing '+file);
   assert.ok(fs.existsSync(file),'Missing offline asset '+file);
 }
