@@ -60,5 +60,7 @@ assert.ok(read('academy.js').includes('lessonFontUp'),'Lesson font scaling contr
 assert.ok(html.includes('id="bstDelete"'),'BST delete control missing');
 assert.ok(read('academy.js').includes('id="tool-paths"'),'Matrix path-counting lab missing');
 assert.ok(read('academy.js').includes('function matPow'),'Matrix exponentiation function missing');
+assert.ok(read('academy.js').includes('صف شروع:'),'BFS trace is missing');
+assert.ok(read('academy.js').includes('مراحل بالا رفتن عدد در Heap'),'Heap insertion trace is missing');
 assert.ok(read('app.js').includes("$('#bstDelete')"),'BST delete handler missing');
 console.log('PASS: '+lessonKeys.length+' chapters; '+lessonKeys.reduce((n,k)=>n+quizzes[k].length,0)+' MCQs; '+lessonKeys.reduce((n,k)=>n+written[k].length,0)+' worked written exercises; lessons, scripts, BST control and offline cache verified.');
