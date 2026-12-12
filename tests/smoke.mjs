@@ -65,7 +65,7 @@ assert.ok(read('academy.js').includes('function matPow'),'Matrix exponentiation 
 assert.ok(read('academy.js').includes('صف شروع:'),'BFS trace is missing');
 assert.ok(read('academy.js').includes('مراحل بالا رفتن عدد در Heap'),'Heap insertion trace is missing');
 assert.ok(read('academy.js').includes('a=out.reverse()'),'Heap Sort must return ascending order');
-assert.ok(read('academy.js').includes('جدول هزینهٔ زیرمسئله‌ها'),'Matrix-chain cost table is missing');
+assert.ok(read('academy.js').includes('const costTable='),'Matrix-chain cost table is missing');
 assert.ok(read('academy.js').includes('مشاهدهٔ مراحل تغییر آرایه'),'Sorting step trace is missing');
 assert.ok(read('app.js').includes("$('#bstDelete')"),'BST delete handler missing');
 console.log('PASS: '+lessonKeys.length+' chapters; '+lessonKeys.reduce((n,k)=>n+quizzes[k].length,0)+' MCQs; '+lessonKeys.reduce((n,k)=>n+written[k].length,0)+' worked written exercises; lessons, scripts, BST control and offline cache verified.');
