@@ -179,9 +179,9 @@ function finishMockExam(timeExpired=false){
  const correct=mockQuestions.reduce((n,x,i)=>n+(mockAnswers[i]===x.item[2]?1:0),0);
  const total=mockQuestions.length,score=Math.round(correct*300/total),answered=Object.keys(mockAnswers).length;
  const elapsed=Math.min(mockDuration,Math.floor((Date.now()-(mockDeadline-mockDuration*1000))/1000));
- const history=safeRead('algoMockExamHistory',[]);
+ const savedHistory=safeRead('algoMockExamHistory',[]),history=Array.isArray(savedHistory)?savedHistory:[];
  history.unshift({date:new Date().toISOString(),total,correct,answered,score,elapsed});
- localStorage.setItem('algoMockExamHistory',JSON.stringify(history.slice(0,10)));
+ try{localStorage.setItem('algoMockExamHistory',JSON.stringify(history.slice(0,10)));}catch(_){}
  let review='<div class="mock-exam-review"><h4>بررسی پاسخ‌ها</h4>';
  mockQuestions.forEach((entry,i)=>{
   const item=entry.item,selected=mockAnswers[i],right=item[2];
