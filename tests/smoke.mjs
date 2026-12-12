@@ -43,6 +43,8 @@ for(const file of ['index.html','styles.css','app.js','curriculum.js','beginner-
 }
 assert.ok(html.includes('src="beginner-lessons.js"'),'HTML does not load beginner lessons');
 assert.ok(read('academy.js').includes('function beginnerVisual'),'Educational diagrams are missing');
+assert.ok(read('academy.js').includes('saveBeginnerNote'),'Chapter note-taking control is missing');
+assert.ok(read('academy.js').includes('lessonFontUp'),'Lesson font scaling controls are missing');
 assert.ok(html.includes('id="bstDelete"'),'BST delete control missing');
 assert.ok(read('academy.js').includes('id="tool-paths"'),'Matrix path-counting lab missing');
 assert.ok(read('academy.js').includes('function matPow'),'Matrix exponentiation function missing');
