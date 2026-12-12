@@ -87,7 +87,7 @@ try {
   const mobile=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
   mobile.on('pageerror',e=>errors.push(e.message));
   await mobile.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
-  const width=await mobile.evaluate(()=>({viewport:document.documentElement.clientWidth,content:document.documentElement.scrollWidth}));
+  const width=await mobile.evaluate(()=>({viewport:document.documentElement.clientWidth,content:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].map(el=>{const r=el.getBoundingClientRect();return {tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'',left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),scrollWidth:el.scrollWidth}}).filter(x=>x.right>innerWidth+2||x.left< -2).sort((a,b)=>b.right-a.right).slice(0,25)}));
   assert.ok(width.content<=width.viewport+2,'صفحه در موبایل اسکرول افقی ناخواسته دارد: '+JSON.stringify(width));
   await mobile.locator('.open-lesson[data-lesson="math"]').click();
   await mobile.waitForSelector('#lessonModal:not(.hidden)');
