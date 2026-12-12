@@ -18,8 +18,8 @@ assert.deepEqual(Object.keys(quizzes).sort(),lessonKeys,'Every chapter must have
 for(const key of lessonKeys){
   assert.ok(lessons[key].sections.length>=5, key+' needs at least five teaching sections');
   assert.ok(lessons[key].example && lessons[key].trap && lessons[key].complexity,key+' is missing an example, exam trap or complexity note');
-  assert.ok(quizzes[key].length>=20,key+' needs at least five quiz questions');
-  for(const q of quizzes[key]) assert.equal(q[1].length,4,key+' has a malformed multiple-choice question');
+  assert.ok(quizzes[key].length>=20,key+' needs at least twenty quiz questions');
+  for(const q of quizzes[key]) { assert.equal(q[1].length,4,key+' has a malformed multiple-choice question'); assert.ok(Number.isInteger(q[2]) && q[2]>=0 && q[2]<4,key+' has an invalid answer index'); }
   assert.ok(lessons[key].sections.every(s=>s.length===2),key+' has a malformed lesson section');
 }
 const lessonButtons=[...html.matchAll(/data-lesson="([^"]+)"/g)].map(x=>x[1]);
