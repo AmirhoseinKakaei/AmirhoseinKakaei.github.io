@@ -33,7 +33,7 @@ try {
   await page.locator('.written-solution').first().locator('summary').click();
   assert.ok(await page.locator('.written-solution').first().locator('.written-answer').isVisible(),'پاسخ تشریحی باز نمی‌شود');
   await page.locator('#lessonClose').click();
-  await page.waitForSelector('#lessonModal.hidden');
+  await page.waitForSelector('#lessonModal.hidden',{state:'attached'});
 
   await page.locator('.lab-tab[data-lab="hanoi"]').click();
   await page.locator('#hanoiNext').click();
