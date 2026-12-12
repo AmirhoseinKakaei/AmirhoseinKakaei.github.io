@@ -22,13 +22,14 @@ vm.runInNewContext(read('beginner-lessons-extra.js'),beginnerContext);
 const beginner=beginnerContext.window.ACADEMY_BEGINNER;
 const lessons=curriculumContext.window.ACADEMY_CURRICULUM;
 
-const deepContext={window:{ACADEMY_CURRICULUM:lessons}};
-vm.runInNewContext(read('deep-lessons-extra.js'),deepContext);
-for(const key of lessonKeys)assert.ok(lessons[key].sections.length>=9,key+' does not include the expanded deep lesson layer');
 
 const quizzes=quizContext.window.ACADEMY_QUIZZES;
 for(const [k,v] of Object.entries(extraContext.window.ACADEMY_QUIZZES_EXTRA))quizzes[k].push(...v);
 const lessonKeys=Object.keys(lessons).sort();
+const deepContext={window:{ACADEMY_CURRICULUM:lessons}};
+vm.runInNewContext(read('deep-lessons-extra.js'),deepContext);
+for(const key of lessonKeys)assert.ok(lessons[key].sections.length>=9,key+' does not include the expanded deep lesson layer');
+
 assert.equal(lessonKeys.length,12,'Expected 12 curriculum chapters');
 assert.deepEqual(Object.keys(quizzes).sort(),lessonKeys,'Every chapter must have a matching quiz bank');
 assert.deepEqual(Object.keys(beginner).sort(),lessonKeys,'Every chapter must have a beginner-first lesson');
