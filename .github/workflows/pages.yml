@@ -26,6 +26,9 @@ jobs:
           node --check curriculum.js
           node --check beginner-lessons.js
           node --check question-bank.js
+          node --check question-bank-extra.js
+          node --check written-exercises.js
+          node --check written-exercises-extra.js
           node --check academy.js
           node --check sw.js
       - name: Run curriculum and offline smoke tests
