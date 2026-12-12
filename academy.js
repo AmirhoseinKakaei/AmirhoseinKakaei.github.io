@@ -42,24 +42,19 @@ function renderLesson(key){
  $('#lessonComplete').dataset.key=key;
  $('#lessonComplete').textContent='علامت‌گذاری به‌عنوان مطالعه‌شده ✓';
  $('#lessonModal').classList.remove('hidden');
- $('#deepQuizNext').addEventListener('click',quizNext);
+ $('#deepQuizNext').addEventListener('click',quizNext);\n paintWritten(key);
  if(beginner[key]&&beginner[key].steps){let lessonScale=1;$('#lessonFontUp').addEventListener('click',()=>{lessonScale=Math.min(1.35,lessonScale+.1);$('#beginnerStage').style.fontSize=(13*lessonScale)+'px';});$('#lessonFontDown').addEventListener('click',()=>{lessonScale=Math.max(.9,lessonScale-.1);$('#beginnerStage').style.fontSize=(13*lessonScale)+'px';});paintBeginner();$('#beginnerPrev').addEventListener('click',()=>{if(beginnerIndex>0){beginnerIndex--;paintBeginner();}});$('#beginnerNext').addEventListener('click',()=>{if(beginnerIndex<beginner[key].steps.length-1){beginnerIndex++;paintBeginner();}else{$('#beginnerStage').innerHTML='<div class="beginner-finish">آفرین؛ آموزش پایهٔ این فصل را تمام کردی. حالا متن تکمیلی و مثال دانشگاهی را بخوان.</div>';$('#beginnerNext').disabled=true;}});}
  showQuizIntro();
 }
-const written={
-math:['با استفاده از تعریف لگاریتم، مقدار log₂۶۴ را مرحله‌به‌مرحله بیاب.','رشد n log n و n² را برای nهای بزرگ مقایسه کن.','با استقرا فرمول مجموع ۱ تا n را اثبات کن.'],
-recursion:['رابطهٔ برج هانوی را بنویس و با بازکردن رابطه فرمول بسته را به دست آور.','برای factorial شبه‌کد بازگشتی بنویس و عمق پشته را تحلیل کن.','برای مسئله‌ای با دو فراخوانی n−۱، رابطه و درخت بازگشت رسم کن.'],
-master:['T(n)=۲T(n/۲)+n را با درخت بازگشت حل کن.','رابطهٔ T(n)=۳T(n/۲)+n را با قضیه Master تحلیل کن.','معادله مشخصهٔ T(n)=۴T(n−۱)−۳T(n−۲) را بساز و ریشه‌ها را بیاب.'],
-trees:['با درج ۵۰،۳۰،۷۰،۲۰،۴۰،۶۰،۸۰ در BST درخت را رسم و سه پیمایش را بنویس.','یک Max-Heap با درج ۴۵،۲۰،۶۰،۱۰،۳۰،۵۵ بساز و آرایهٔ نهایی را بده.','اگر درخت دودویی ۸ برگ داشته باشد، حداقل چند گرهٔ دوفرزندی می‌تواند داشته باشد؟ فرض‌ها را توضیح بده.'],
-list:['در لیست ۱۲→۱۸→۲۵ درج ۲۰ و سپس حذف ۱۸ را با پیوندها نشان بده.','لیست یک‌طرفه و دوطرفه را از نظر حافظه و حذف مقایسه کن.','الگوریتم جست‌وجوی یک مقدار را بنویس و پیچیدگی‌اش را تحلیل کن.'],
-graphs:['ماتریس مجاورت یک گراف ۵ رأسی را از روی یال‌های داده‌شده بساز.','BFS و DFS را از رأس A اجرا کن و صف/پشته را در هر گام بنویس.','پیچیدگی پیمایش با ماتریس و فهرست مجاورت را مقایسه کن.'],
-mst:['Prim و Kruskal را روی یک گراف وزن‌دار یکسان اجرا و انتخاب یال‌ها را ثبت کن.','اثبات کن هر درخت پوشا روی V رأس دقیقاً V−۱ یال دارد.','علت رد یک یال چرخه‌ساز در Kruskal را توضیح بده.'],
-matrix:['هزینهٔ دو پرانتزگذاری زنجیرهٔ سه ماتریس با ابعاد دلخواه را محاسبه و مقایسه کن.','رابطهٔ DP زنجیره ماتریس را توضیح بده و معنی k را روشن کن.','جدول m و s را برای چهار ماتریس پر کن و پرانتزگذاری بهینه را بازسازی کن.'],
-catalan:['C₄ را با فرمول بسته محاسبه کن.','با رابطهٔ بازگشتی مقدار C₃ را به دست آور.','توضیح بده چرا تعداد BSTهای دارای n کلید متمایز با Cₙ برابر است.'],
-paths:['ماتریس مجاورت یک گراف سه‌رأسی را بساز و A² را حساب کن.','تفاوت walk، trail و simple path را با مثال توضیح بده.','چرا A³ مسیرهای سادهٔ طول سه را الزاماً نمی‌شمارد؟'],
-sorting:['Merge Sort را روی ۸ عدد اجرا و درخت تقسیم و ادغام را رسم کن.','بهترین و بدترین حالت Insertion Sort را با تعداد مقایسه تحلیل کن.','Quick Sort چه زمانی به Θ(n²) می‌رسد؟ یک ورودی نمونه بساز.'],
-exam:['یک پاسخ کامل برای سؤال BFS بنویس: ایده، شبه‌کد، اجرا، صحت و پیچیدگی.','یک BST و یک Heap را از یک مجموعه اعداد بساز و تفاوت قواعد را توضیح بده.','برای یک الگوریتم، زمان و حافظه را جداگانه تحلیل کن و فرض‌ها را بنویس.']
-};
+function paintWritten(key){
+ const exercises=(window.ACADEMY_WRITTEN||{})[key]||[];
+ const host=$('#writtenExerciseList');
+ if(!host)return;
+ $('#writtenCount').textContent=fa(exercises.length)+' تمرین همراه با پاسخ مرحله‌به‌مرحله';
+ host.innerHTML=exercises.map((item,i)=>'<details class="written-solution"><summary><span>تمرین '+fa(i+1)+'</span> '+esc(item[0])+'</summary><div class="written-answer"><b>راه‌حل تشریحی</b><p>'+esc(item[1])+'</p></div></details>').join('');
+ const toggle=$('#writtenToggle');
+ if(toggle){toggle.textContent='نمایش همهٔ پاسخ‌ها';toggle.onclick=()=>{const open=exercises.length&&host.querySelectorAll('details[open]').length!==exercises.length;host.querySelectorAll('details').forEach(d=>d.open=!!open);toggle.textContent=open?'بستن همهٔ پاسخ‌ها':'نمایش همهٔ پاسخ‌ها';};}
+}
 function showQuizIntro(){started=false;finished=false;const q=bank[currentKey]||[];$('#deepQuizCount').textContent=q.length?'۰۱ / '+fa(q.length):'تمرین ندارد';$('#deepQuizQuestion').innerHTML='<p>این آزمون '+fa(q.length)+' سؤال چهارگزینه‌ای دارد. پس از هر پاسخ، دلیل گزینهٔ درست نمایش داده می‌شود.</p>';$('#deepQuizFeedback').textContent='';$('#deepQuizNext').textContent='شروع آزمون';}
 function quizNext(){
  const q=bank[currentKey]||[]; if(!q.length)return;
