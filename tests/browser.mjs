@@ -33,7 +33,7 @@ try {
   await page.locator('.written-solution').first().locator('summary').click();
   assert.ok(await page.locator('.written-solution').first().locator('.written-answer').isVisible(),'پاسخ تشریحی باز نمی‌شود');
   await page.locator('#lessonClose').click();
-  await page.waitForSelector('#lessonModal.hidden',{state:'attached'});
+  await page.waitForFunction(()=>document.querySelector('#lessonModal').classList.contains('hidden'));
 
   await page.locator('.lab-tab[data-lab="hanoi"]').click();
   await page.locator('#hanoiNext').click();
@@ -54,7 +54,7 @@ try {
   assert.ok(await page.locator('#mockExamQuestion [data-mock-choice]').count()===4,'گزینه‌های آزمون جامع نمایش داده نشدند');
   await page.locator('#mockExamQuestion [data-mock-choice]').first().click();
   assert.ok(await page.locator('#mockExamQuestion [data-mock-choice].selected').count()===1,'ثبت پاسخ آزمون جامع کار نمی‌کند');
-  await page.locator('#mockExamPrev').click();
+  assert.ok(await page.locator('#mockExamPrev').isDisabled(),'سؤال قبلی در سؤال اول باید غیرفعال باشد');
   await page.locator('#mockExamNext').click();
 
   const registration=await page.evaluate(async()=>!!(await navigator.serviceWorker.ready).active);
