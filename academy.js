@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s), qAll=s=>[...document.querySelectorAll(s)], esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
 const safeRead=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v??f}catch(_){return f}};
-const bank=window.ACADEMY_QUIZZES||{}, lessons=window.ACADEMY_CURRICULUM||{};
+const bank=window.ACADEMY_QUIZZES||{}, lessons=window.ACADEMY_CURRICULUM||{};Object.keys(window.ACADEMY_QUIZZES_EXTRA||{}).forEach(k=>{bank[k]=[...(bank[k]||[]),...window.ACADEMY_QUIZZES_EXTRA[k]]});
 let currentKey=null,qi=0,score=0,answered=false,started=false,finished=false;
 function renderLesson(key){
  const d=lessons[key]; if(!d)return;
