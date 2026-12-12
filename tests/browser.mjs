@@ -73,27 +73,35 @@ try {
   await page.locator('#bstSearch').click();
   assert.ok((await page.locator('#bstStatus').textContent()).includes('وجود دارد'),'زیر‌درخت راست پس از حذف گرهٔ دو‌فرزندی آسیب دیده است');
 
+  await page.locator('#mockExamCount').selectOption('30');
   await page.locator('#mockExamStart').click();
   await page.waitForSelector('#mockExamQuestion h4');
   assert.ok(await page.locator('#mockExamQuestion [data-mock-choice]').count()===4,'گزینه‌های آزمون جامع نمایش داده نشدند');
-  await page.locator('#mockExamQuestion [data-mock-choice]').first().click();
-  assert.ok(await page.locator('#mockExamQuestion [data-mock-choice].selected').count()===1,'ثبت پاسخ آزمون جامع کار نمی‌کند');
   assert.ok(await page.locator('#mockExamPrev').isDisabled(),'سؤال قبلی در سؤال اول باید غیرفعال باشد');
-  await page.locator('#mockExamNext').click();
+  for(let i=0;i<30;i++){
+    await page.locator('#mockExamQuestion [data-mock-choice]').first().click();
+    assert.ok(await page.locator('#mockExamQuestion [data-mock-choice].selected').count()===1,'ثبت پاسخ آزمون جامع کار نمی‌کند');
+    await page.locator('#mockExamNext').click();
+  }
+  await page.waitForSelector('#mockExamResult:not(.hidden)');
+  assert.equal(await page.locator('#mockExamReview details').count(),30,'پاسخ‌نامهٔ تشریحی همهٔ ۳۰ سؤال نمایش داده نشد');
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('algoMockExamHistory')).length>0),true,'سابقهٔ آزمون جامع ذخیره نشد');
 
   await page.locator('#extraLabs').scrollIntoViewIfNeeded();
   await page.locator('#runGraph').click();
-  assert.ok((await page.locator('#graphResult').textContent()).includes('ترتیب بازدید'),'پیمایش BFS اجرا نشد');
+  assert.ok((await page.locator('#graphResult').textContent()).includes('A ← B ← C ← D ← E ← F'),'ترتیب BFS نادرست است');
   await page.locator('#graphMethod').selectOption('dfs');
   await page.locator('#runGraph').click();
-  assert.ok((await page.locator('#graphResult').textContent()).includes('ترتیب بازدید'),'پیمایش DFS اجرا نشد');
+  assert.ok((await page.locator('#graphResult').textContent()).includes('A ← B ← D ← E ← F ← C'),'ترتیب DFS نادرست است');
 
   await page.locator('.extra-tabs button[data-tool="heap"]').click();
   await page.locator('#heapValue').fill('42');
   await page.locator('#heapAdd').click();
-  assert.ok((await page.locator('#heapView').textContent()).includes('۴۲'),'درج Max-Heap اجرا نشد');
+  await page.locator('#heapValue').fill('70');
+  await page.locator('#heapAdd').click();
+  assert.ok((await page.locator('#heapView').textContent()).includes('۷۰'),'درج Max-Heap بیشینه را به ریشه نبرد');
   await page.locator('#heapPop').click();
-  assert.ok((await page.locator('#heapView').textContent()).includes('Heap خالی است'),'حذف بیشینه از Heap اجرا نشد');
+  assert.ok((await page.locator('#heapView').textContent()).includes('۴۲'),'حذف بیشینه از Heap، ریشهٔ بعدی را درست انتخاب نکرد');
 
   await page.locator('.extra-tabs button[data-tool="matrix"]').click();
   await page.locator('#matrixSolve').click();
@@ -101,14 +109,14 @@ try {
 
   await page.locator('.extra-tabs button[data-tool="mst"]').click();
   await page.locator('#mstRun').click();
-  assert.ok((await page.locator('#mstResult').textContent()).includes('وزن کل'),'الگوریتم Kruskal اجرا نشد');
+  assert.ok((await page.locator('#mstResult').textContent()).includes('وزن کل: ۹'),'Kruskal وزن درخت پوشای کمینه را نادرست محاسبه کرد');
   await page.locator('#mstMethod').selectOption('prim');
   await page.locator('#mstRun').click();
-  assert.ok((await page.locator('#mstResult').textContent()).includes('وزن کل'),'الگوریتم Prim اجرا نشد');
+  assert.ok((await page.locator('#mstResult').textContent()).includes('وزن کل: ۹'),'Prim وزن درخت پوشای کمینه را نادرست محاسبه کرد');
 
   await page.locator('.extra-tabs button[data-tool="paths"]').click();
   await page.locator('#pathRun').click();
-  assert.ok((await page.locator('#pathResult').textContent()).includes('تعداد راه‌پیمایی‌های دقیقاً'),'شمارش مسیر با توان ماتریس اجرا نشد');
+  assert.ok((await page.locator('#pathResult').textContent()).includes('۲'),'شمارش راه‌پیمایی‌های دو یالی از A به A باید ۲ باشد');
 
   await page.locator('.extra-tabs button[data-tool="list"]').click();
   await page.locator('#listValue').fill('7');
@@ -120,7 +128,7 @@ try {
 
   await page.locator('.extra-tabs button[data-tool="sort"]').click();
   await page.locator('#sortRun').click();
-  assert.ok((await page.locator('#sortResult').textContent()).includes('خروجی مرتب'),'آزمایشگاه مرتب‌سازی اجرا نشد');
+  assert.ok((await page.locator('#sortResult').textContent()).includes('۲، ۳، ۴، ۶، ۷، ۸، ۹'),'مرتب‌سازی حبابی خروجی صعودی نادرست داد');
 
   const registration=await page.evaluate(async()=>!!(await navigator.serviceWorker.ready).active);
   assert.ok(registration,'Service Worker فعال نشد');
