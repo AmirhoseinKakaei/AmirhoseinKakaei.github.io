@@ -43,3 +43,40 @@ function updateGrowth(){const n=+$('#inputSize').value,t=$('#functionType').valu
 $('#inputSize').addEventListener('input',updateGrowth);$('#functionType').addEventListener('change',updateGrowth);updateGrowth();
 $('#quizOptions').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#quizOptions button').forEach(x=>{x.disabled=true;if(x.dataset.answer==='b')x.classList.add('correct')});if(b.dataset.answer!=='b')b.classList.add('wrong');$('#quizFeedback').textContent=b.dataset.answer==='b'?'درست است. در هر مرحله، دو مسئلهٔ n−1 دیسکی حل می‌شود و یک حرکت برای دیسک بزرگ داریم: T(n)=2T(n−1)+1؛ پاسخ ۲ⁿ−۱ است.':'این گزینه درست نیست. راهبرد هانوی دو بار مسئلهٔ n−1 دیسکی را حل می‌کند و یک حرکت میانی دارد؛ پس T(n)=2T(n−1)+1 و جواب ۲ⁿ−۱ می‌شود.'});
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+/* نصب‌پذیری وب‌اپ: نمایش دکمه فقط وقتی مرورگر نصب مستقیم را پشتیبانی کند. */
+(()=>{
+ const button=document.getElementById('installAppBtn');
+ const status=document.getElementById('installStatus');
+ if(!button)return;
+ let pendingInstall=null;
+ window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();
+  pendingInstall=event;
+  button.hidden=false;
+  button.disabled=false;
+ });
+ button.addEventListener('click',async()=>{
+  if(!pendingInstall){
+   status.textContent='برای نصب، منوی مرورگر را باز کن و گزینهٔ «نصب برنامه» را انتخاب کن.';
+   return;
+  }
+  button.disabled=true;
+  try{
+   await pendingInstall.prompt();
+   const choice=await pendingInstall.userChoice;
+   if(choice&&choice.outcome==='accepted')status.textContent='درخواست نصب پذیرفته شد؛ آیکون آکادمی به دستگاهت اضافه می‌شود.';
+   else status.textContent='نصب انجام نشد؛ هر زمان خواستی از منوی مرورگر دوباره اقدام کن.';
+  }catch(_){
+   status.textContent='مرورگر نصب مستقیم را کامل نکرد؛ از منوی مرورگر گزینهٔ نصب را انتخاب کن.';
+  }finally{
+   pendingInstall=null;
+   button.hidden=true;
+   button.disabled=false;
+  }
+ });
+ window.addEventListener('appinstalled',()=>{
+  button.hidden=true;
+  status.textContent='آکادمی روی این دستگاه نصب شده است.';
+ });
+})();

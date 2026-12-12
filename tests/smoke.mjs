@@ -84,6 +84,9 @@ assert.ok(read('academy.js').includes('const costTable='),'Matrix-chain cost tab
 assert.ok(read('academy.js').includes('مشاهدهٔ مراحل تغییر آرایه'),'Sorting step trace is missing');
 assert.ok(read('app.js').includes("$('#bstDelete')"),'BST delete handler missing');
 
+assert.ok(html.includes('id="installAppBtn"')&&html.includes('id="installStatus"'),'PWA installation guide controls are missing');
+assert.ok(read('app.js').includes('beforeinstallprompt')&&read('app.js').includes("appinstalled"),'PWA install prompt handling is missing');
+assert.ok(read('styles.css').includes('.install-guide'),'PWA installation guide styling is missing');
 assert.ok(html.includes('id="mockExamStart"')&&html.includes('id="mockExamCount"'),'Comprehensive exam controls are missing');
 assert.ok(read('academy.js').includes('function startMockExam')&&read('academy.js').includes('function finishMockExam'),'Comprehensive timed exam logic is missing');
 assert.ok(read('styles.css').includes('.mock-exam-options'),'Comprehensive exam styling is missing');

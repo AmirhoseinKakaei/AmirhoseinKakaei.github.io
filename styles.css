@@ -129,3 +129,16 @@
 .mock-exam-review p{color:var(--muted);line-height:1.9;margin:8px 0}
 .mock-exam-footnote{font-size:12px;color:var(--muted);margin:16px 0 0}
 @media(max-width:640px){.mock-exam-heading{align-items:flex-start}.mock-exam-options{grid-template-columns:1fr}.mock-exam-settings label{flex:1 1 130px}.mock-exam-settings .btn{width:100%}.mock-exam-result-stats{gap:7px}.mock-exam-result-stats div{padding:10px}.mock-exam-result-stats b{font-size:17px}}
+
+
+/* بخش نصب وب‌اپ */
+.install-guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(22px,5vw,64px);align-items:center;margin-top:clamp(30px,6vw,76px);margin-bottom:clamp(30px,6vw,76px);padding:clamp(22px,4vw,42px);border:1px solid rgba(169,138,255,.22);border-radius:24px;background:linear-gradient(130deg,rgba(49,35,82,.78),rgba(17,15,32,.92));box-shadow:0 24px 70px rgba(0,0,0,.18)}
+.install-copy h2{margin:8px 0 12px;font-size:clamp(25px,3vw,38px)}
+.install-copy p{max-width:500px;color:var(--muted);line-height:2}
+.install-copy small{display:block;margin-top:12px;color:#b8adcf;line-height:1.9}
+#installAppBtn[hidden]{display:none}
+.install-steps{display:grid;gap:10px}
+.install-steps>div{padding:14px 16px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.035)}
+.install-steps b{color:#d8c8ff}
+.install-steps p{margin:5px 0 0;color:var(--muted);line-height:1.9;font-size:13px}
+@media(max-width:760px){.install-guide{grid-template-columns:1fr;padding:20px;border-radius:18px}.install-copy h2{font-size:26px}.install-steps p{font-size:12px}}
