@@ -7,28 +7,31 @@ const curriculumContext={window:{}};
 vm.runInNewContext(read('curriculum.js'),curriculumContext);
 const quizContext={window:{}};
 vm.runInNewContext(read('question-bank.js'),quizContext);
+const extraContext={window:{}};
+vm.runInNewContext(read('question-bank-extra.js'),extraContext);
 const lessons=curriculumContext.window.ACADEMY_CURRICULUM;
 const quizzes=quizContext.window.ACADEMY_QUIZZES;
+for(const [k,v] of Object.entries(extraContext.window.ACADEMY_QUIZZES_EXTRA))quizzes[k].push(...v);
 const lessonKeys=Object.keys(lessons).sort();
 assert.equal(lessonKeys.length,12,'Expected 12 curriculum chapters');
 assert.deepEqual(Object.keys(quizzes).sort(),lessonKeys,'Every chapter must have a matching quiz bank');
 for(const key of lessonKeys){
   assert.ok(lessons[key].sections.length>=5, key+' needs at least five teaching sections');
   assert.ok(lessons[key].example && lessons[key].trap && lessons[key].complexity,key+' is missing an example, exam trap or complexity note');
-  assert.ok(quizzes[key].length>=5,key+' needs at least five quiz questions');
+  assert.ok(quizzes[key].length>=20,key+' needs at least five quiz questions');
   for(const q of quizzes[key]) assert.equal(q[1].length,4,key+' has a malformed multiple-choice question');
   assert.ok(lessons[key].sections.every(s=>s.length===2),key+' has a malformed lesson section');
 }
 const lessonButtons=[...html.matchAll(/data-lesson="([^"]+)"/g)].map(x=>x[1]);
 for(const key of lessonButtons)assert.ok(lessons[key],'Missing lesson content for '+key);
-for(const file of ['app.js','curriculum.js','question-bank.js','academy.js']){
+for(const file of ['app.js','curriculum.js','question-bank.js','question-bank-extra.js','academy.js']){
   assert.ok(html.includes('src="'+file+'"'),'HTML does not load '+file);
   assert.ok(fs.existsSync(file),'Missing script '+file);
   assert.doesNotThrow(()=>new Function(read(file)),file+' syntax error');
 }
 assert.doesNotThrow(()=>new Function(read('sw.js')),'Service worker syntax error');
 const sw=read('sw.js');
-for(const file of ['index.html','styles.css','app.js','curriculum.js','question-bank.js','academy.js','manifest.json','assets/icon.svg']) {
+for(const file of ['index.html','styles.css','app.js','curriculum.js','question-bank.js','question-bank-extra.js','academy.js','manifest.json','assets/icon.svg']) {
   assert.ok(sw.includes("'./"+file+"'"),'Offline cache missing '+file);
   assert.ok(fs.existsSync(file),'Missing offline asset '+file);
 }
