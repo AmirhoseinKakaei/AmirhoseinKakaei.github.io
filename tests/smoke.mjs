@@ -16,6 +16,7 @@ const writtenExtraContext={window:{}};
 vm.runInNewContext(read('written-exercises-extra.js'),writtenExtraContext);
 for(const [k,v] of Object.entries(writtenExtraContext.window.ACADEMY_WRITTEN_EXTRA))written[k].push(...v);
 const beginnerContext={window:{}};
+vm.runInNewContext(read('beginner-lessons-extra.js'),beginnerContext);
 vm.runInNewContext(read('beginner-lessons.js'),beginnerContext);
 const beginner=beginnerContext.window.ACADEMY_BEGINNER;
 const lessons=curriculumContext.window.ACADEMY_CURRICULUM;
@@ -27,7 +28,7 @@ assert.deepEqual(Object.keys(quizzes).sort(),lessonKeys,'Every chapter must have
 assert.deepEqual(Object.keys(beginner).sort(),lessonKeys,'Every chapter must have a beginner-first lesson');
 assert.deepEqual(Object.keys(written).sort(),lessonKeys,'Every chapter must have written exercises');
 for(const key of lessonKeys){
-  assert.ok(beginner[key].steps.length>=1,key+' needs beginner teaching steps');
+  assert.ok(beginner[key].steps.length>=3,key+' needs beginner teaching steps');
   for(const [index,step] of beginner[key].steps.entries())assert.ok(step.title&&step.story&&step.action&&step.why&&step.result&&step.check&&step.answer,key+' beginner step '+index+' is incomplete');
   assert.ok(lessons[key].sections.length>=5, key+' needs at least five teaching sections');
   assert.ok(lessons[key].example && lessons[key].trap && lessons[key].complexity,key+' is missing an example, exam trap or complexity note');
@@ -39,14 +40,14 @@ for(const key of lessonKeys){
 }
 const lessonButtons=[...html.matchAll(/data-lesson="([^"]+)"/g)].map(x=>x[1]);
 for(const key of lessonButtons)assert.ok(lessons[key],'Missing lesson content for '+key);
-for(const file of ['app.js','curriculum.js','beginner-lessons.js','question-bank.js','question-bank-extra.js','written-exercises.js','written-exercises-extra.js','academy.js']){
+for(const file of ['app.js','curriculum.js','beginner-lessons.js','beginner-lessons-extra.js','question-bank.js','question-bank-extra.js','written-exercises.js','written-exercises-extra.js','academy.js']){
   assert.ok(html.includes('src="'+file+'"'),'HTML does not load '+file);
   assert.ok(fs.existsSync(file),'Missing script '+file);
   assert.doesNotThrow(()=>new Function(read(file)),file+' syntax error');
 }
 assert.doesNotThrow(()=>new Function(read('sw.js')),'Service worker syntax error');
 const sw=read('sw.js');
-for(const file of ['index.html','styles.css','app.js','curriculum.js','beginner-lessons.js','question-bank.js','question-bank-extra.js','written-exercises.js','written-exercises-extra.js','academy.js','manifest.json','assets/icon.svg']) {
+for(const file of ['index.html','styles.css','app.js','curriculum.js','beginner-lessons.js','beginner-lessons-extra.js','question-bank.js','question-bank-extra.js','written-exercises.js','written-exercises-extra.js','academy.js','manifest.json','assets/icon.svg']) {
   assert.ok(sw.includes("'./"+file+"'"),'Offline cache missing '+file);
   assert.ok(fs.existsSync(file),'Missing offline asset '+file);
 }
