@@ -28,6 +28,7 @@ jobs:
           node --check beginner-lessons-extra.js
           node --check question-bank.js
           node --check question-bank-extra.js
+          node --check question-explanations-extra.js
           node --check written-exercises.js
           node --check written-exercises-extra.js
           node --check academy.js

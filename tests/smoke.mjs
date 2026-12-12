@@ -10,6 +10,7 @@ const quizContext={window:{}};
 vm.runInNewContext(read('question-bank.js'),quizContext);
 const extraContext={window:{}};
 vm.runInNewContext(read('question-bank-extra.js'),extraContext);
+vm.runInNewContext(read('question-explanations-extra.js'),{window:{ACADEMY_QUIZZES:quizContext.window.ACADEMY_QUIZZES,ACADEMY_QUIZZES_EXTRA:extraContext.window.ACADEMY_QUIZZES_EXTRA}});
 const writtenContext={window:{}};
 vm.runInNewContext(read('written-exercises.js'),writtenContext);
 const written=writtenContext.window.ACADEMY_WRITTEN;
@@ -53,14 +54,14 @@ assert.equal(new Set(writtenQuestionTexts).size,writtenQuestionTexts.length,'Wri
 
 const lessonButtons=[...html.matchAll(/data-lesson="([^"]+)"/g)].map(x=>x[1]);
 for(const key of lessonButtons)assert.ok(lessons[key],'Missing lesson content for '+key);
-for(const file of ['app.js','curriculum.js','deep-lessons-extra.js','beginner-lessons.js','beginner-lessons-extra.js','question-bank.js','question-bank-extra.js','written-exercises.js','written-exercises-extra.js','academy.js']){
+for(const file of ['app.js','curriculum.js','deep-lessons-extra.js','beginner-lessons.js','beginner-lessons-extra.js','question-bank.js','question-bank-extra.js','question-explanations-extra.js','written-exercises.js','written-exercises-extra.js','academy.js']){
   assert.ok(html.includes('src="'+file+'"'),'HTML does not load '+file);
   assert.ok(fs.existsSync(file),'Missing script '+file);
   assert.doesNotThrow(()=>new Function(read(file)),file+' syntax error');
 }
 assert.doesNotThrow(()=>new Function(read('sw.js')),'Service worker syntax error');
 const sw=read('sw.js');
-for(const file of ['index.html','styles.css','app.js','curriculum.js','deep-lessons-extra.js','beginner-lessons.js','beginner-lessons-extra.js','question-bank.js','question-bank-extra.js','written-exercises.js','written-exercises-extra.js','academy.js','manifest.json','assets/icon.svg','assets/icon-192.png','assets/icon-512.png']) {
+for(const file of ['index.html','styles.css','app.js','curriculum.js','deep-lessons-extra.js','beginner-lessons.js','beginner-lessons-extra.js','question-bank.js','question-bank-extra.js','question-explanations-extra.js','written-exercises.js','written-exercises-extra.js','academy.js','manifest.json','assets/icon.svg','assets/icon-192.png','assets/icon-512.png']) {
   assert.ok(sw.includes("'./"+file+"'"),'Offline cache missing '+file);
   assert.ok(fs.existsSync(file),'Missing offline asset '+file);
 }
@@ -87,7 +88,7 @@ assert.ok(html.includes('id="mockExamStart"')&&html.includes('id="mockExamCount"
 assert.ok(read('academy.js').includes('function startMockExam')&&read('academy.js').includes('function finishMockExam'),'Comprehensive timed exam logic is missing');
 assert.ok(read('styles.css').includes('.mock-exam-options'),'Comprehensive exam styling is missing');
 
-for(const key of lessonKeys)for(const q of quizzes[key]){assert.ok(q[3]&&q[3].length>10,key+' has a question without a useful explanation');assert.equal(new Set(q[1]).size,4,key+' has duplicate answer options');}
+for(const key of lessonKeys)for(const q of quizzes[key]){assert.ok(q[3]&&q[3].length>=28,key+' has a question without a detailed explanation');assert.equal(new Set(q[1]).size,4,key+' has duplicate answer options');}
 const staticIds=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
 assert.equal(new Set(staticIds).size,staticIds.length,'HTML contains duplicate element IDs');
 const manifest=JSON.parse(read('manifest.json'));
