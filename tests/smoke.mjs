@@ -53,6 +53,7 @@ for(const file of ['index.html','styles.css','app.js','curriculum.js','beginner-
 }
 assert.ok(html.includes('src="beginner-lessons.js"'),'HTML does not load beginner lessons');
 assert.ok(read('academy.js').includes('function beginnerVisual'),'Educational diagrams are missing');
+assert.ok(read('academy.js').includes("beginnerVisual(key)+'</div>'"),'Beginner diagrams are not rendered in the lesson');
 assert.ok(read('academy.js').includes('function paintWritten'),'Written solution renderer is missing');
 assert.ok(read('academy.js').includes('saveBeginnerNote'),'Chapter note-taking control is missing');
 assert.ok(read('academy.js').includes('lessonFontUp'),'Lesson font scaling controls are missing');
