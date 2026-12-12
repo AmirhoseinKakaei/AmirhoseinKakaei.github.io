@@ -1,4 +1,4 @@
-name: Deploy ALGO ACADEMY to GitHub Pages
+name: Validate and deploy ALGO ACADEMY
 on:
   push:
     branches: [main]
@@ -11,7 +11,26 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check curriculum.js
+          node --check question-bank.js
+          node --check academy.js
+          node --check sw.js
+      - name: Run curriculum and offline smoke tests
+        run: node tests/smoke.mjs
   deploy:
+    needs: validate
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
