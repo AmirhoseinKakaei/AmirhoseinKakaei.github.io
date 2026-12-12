@@ -142,3 +142,14 @@
 .install-steps b{color:#d8c8ff}
 .install-steps p{margin:5px 0 0;color:var(--muted);line-height:1.9;font-size:13px}
 @media(max-width:760px){.install-guide{grid-template-columns:1fr;padding:20px;border-radius:18px}.install-copy h2{font-size:26px}.install-steps p{font-size:12px}}
+
+
+/* جلوگیری از بیرون‌زدگی تزئینات و مدارهای گرافیکی در نمایشگر باریک */
+html,body{overflow-x:hidden}
+@media(max-width:680px){
+ .ambient-a{width:280px;height:280px;right:0}
+ .ambient-b{width:260px;height:260px;left:0}
+ .hero-visual{overflow:hidden;border-radius:18px}
+ .orbit-one{width:280px;height:190px}
+ .orbit-two{width:310px;height:220px}
+}
