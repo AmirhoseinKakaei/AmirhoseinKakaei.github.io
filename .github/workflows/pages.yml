@@ -35,6 +35,8 @@ jobs:
           node --check sw.js
       - name: Run curriculum and offline smoke tests
         run: node tests/smoke.mjs
+      - name: Check browser test syntax
+        run: node --check tests/browser.mjs
       - name: Install Chromium browser test dependencies
         run: |
           npm install --no-save playwright

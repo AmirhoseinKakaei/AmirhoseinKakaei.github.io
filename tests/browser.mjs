@@ -39,13 +39,13 @@ try {
   await page.locator('#hanoiNext').click();
   assert.ok((await page.locator('#hanoiCounter').textContent()).includes('۱'),'شبیه‌ساز هانوی حرکت را اجرا نکرد');
   await page.locator('.lab-tab[data-lab="bst"]').click();
-  await page.locator('#bstValue').fill('۴۲');
+  await page.locator('#bstValue').fill('42');
   await page.locator('#bstInsert').click();
   assert.ok((await page.locator('#bstStatus').textContent()).includes('۴۲'),'درج BST اجرا نشد');
-  await page.locator('#bstValue').fill('۴۲');
+  await page.locator('#bstValue').fill('42');
   await page.locator('#bstSearch').click();
   assert.ok((await page.locator('#bstStatus').textContent()).includes('وجود دارد'),'جست‌وجوی BST اجرا نشد');
-  await page.locator('#bstValue').fill('۴۲');
+  await page.locator('#bstValue').fill('42');
   await page.locator('#bstDelete').click();
   assert.ok((await page.locator('#bstStatus').textContent()).includes('حذف شد'),'حذف BST اجرا نشد');
 
