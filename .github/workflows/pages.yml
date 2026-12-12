@@ -24,6 +24,7 @@ jobs:
         run: |
           node --check app.js
           node --check curriculum.js
+          node --check beginner-lessons.js
           node --check question-bank.js
           node --check academy.js
           node --check sw.js
