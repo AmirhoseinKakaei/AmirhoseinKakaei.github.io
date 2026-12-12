@@ -39,15 +39,28 @@ try {
   await page.locator('#hanoiNext').click();
   assert.ok((await page.locator('#hanoiCounter').textContent()).includes('۱'),'شبیه‌ساز هانوی حرکت را اجرا نکرد');
   await page.locator('.lab-tab[data-lab="bst"]').click();
-  await page.locator('#bstValue').fill('42');
-  await page.locator('#bstInsert').click();
-  assert.ok((await page.locator('#bstStatus').textContent()).includes('۴۲'),'درج BST اجرا نشد');
-  await page.locator('#bstValue').fill('42');
-  await page.locator('#bstSearch').click();
-  assert.ok((await page.locator('#bstStatus').textContent()).includes('وجود دارد'),'جست‌وجوی BST اجرا نشد');
-  await page.locator('#bstValue').fill('42');
+  for(const value of ['50','30','70','60','80','65']){
+    await page.locator('#bstValue').fill(value);
+    await page.locator('#bstInsert').click();
+  }
+  await page.locator('#bstValue').fill('30');
   await page.locator('#bstDelete').click();
-  assert.ok((await page.locator('#bstStatus').textContent()).includes('حذف شد'),'حذف BST اجرا نشد');
+  assert.ok((await page.locator('#bstStatus').textContent()).includes('حذف شد'),'حذف برگ BST اجرا نشد');
+  await page.locator('#bstValue').fill('30');
+  await page.locator('#bstSearch').click();
+  assert.ok((await page.locator('#bstStatus').textContent()).includes('پیدا نشد'),'برگ حذف‌شده هنوز در BST پیدا می‌شود');
+  await page.locator('#bstValue').fill('60');
+  await page.locator('#bstDelete').click();
+  assert.ok((await page.locator('#bstStatus').textContent()).includes('حذف شد'),'حذف گرهٔ یک‌فرزندی BST اجرا نشد');
+  await page.locator('#bstValue').fill('65');
+  await page.locator('#bstSearch').click();
+  assert.ok((await page.locator('#bstStatus').textContent()).includes('وجود دارد'),'فرزند گرهٔ حذف‌شده حفظ نشده است');
+  await page.locator('#bstValue').fill('70');
+  await page.locator('#bstDelete').click();
+  assert.ok((await page.locator('#bstStatus').textContent()).includes('حذف شد'),'حذف گرهٔ دو‌فرزندی BST اجرا نشد');
+  await page.locator('#bstValue').fill('80');
+  await page.locator('#bstSearch').click();
+  assert.ok((await page.locator('#bstStatus').textContent()).includes('وجود دارد'),'زیر‌درخت راست پس از حذف گرهٔ دو‌فرزندی آسیب دیده است');
 
   await page.locator('#mockExamStart').click();
   await page.waitForSelector('#mockExamQuestion h4');
