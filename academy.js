@@ -38,11 +38,12 @@ function renderLesson(key){
  '<div class="chapter-quiz"><div class="quiz-head"><div><small>آزمون فصل</small><h3>سنجش فهم مطلب</h3></div><span id="deepQuizCount">۰۱ / '+fa(q.length)+'</span></div>'+
  '<div id="deepQuizQuestion"></div><div id="deepQuizFeedback" aria-live="polite"></div>'+
  '<button class="btn btn-primary btn-small" id="deepQuizNext" type="button">شروع آزمون</button></div>'+
- '<div class="written-prompts"><h3>تمرین‌های تشریحی پیشنهادی</h3><ol>'+written[key].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><p>برای هر پاسخ، مراحل حل، دلیل انتخاب روش و تحلیل زمان و حافظه را بنویس.</p></div></div>';
+ '<div class="written-prompts"><div class="written-heading"><div><h3>تمرین‌های تشریحی با پاسخ کامل</h3><p id="writtenCount">تمرین‌ها را حل کن و سپس پاسخ مرحله‌به‌مرحله را باز کن.</p></div><button type="button" class="btn btn-ghost btn-small" id="writtenToggle">نمایش همهٔ پاسخ‌ها</button></div><div id="writtenExerciseList"></div></div></div>';
  $('#lessonComplete').dataset.key=key;
  $('#lessonComplete').textContent='علامت‌گذاری به‌عنوان مطالعه‌شده ✓';
  $('#lessonModal').classList.remove('hidden');
- $('#deepQuizNext').addEventListener('click',quizNext);\n paintWritten(key);
+ $('#deepQuizNext').addEventListener('click',quizNext);
+ paintWritten(key);
  if(beginner[key]&&beginner[key].steps){let lessonScale=1;$('#lessonFontUp').addEventListener('click',()=>{lessonScale=Math.min(1.35,lessonScale+.1);$('#beginnerStage').style.fontSize=(13*lessonScale)+'px';});$('#lessonFontDown').addEventListener('click',()=>{lessonScale=Math.max(.9,lessonScale-.1);$('#beginnerStage').style.fontSize=(13*lessonScale)+'px';});paintBeginner();$('#beginnerPrev').addEventListener('click',()=>{if(beginnerIndex>0){beginnerIndex--;paintBeginner();}});$('#beginnerNext').addEventListener('click',()=>{if(beginnerIndex<beginner[key].steps.length-1){beginnerIndex++;paintBeginner();}else{$('#beginnerStage').innerHTML='<div class="beginner-finish">آفرین؛ آموزش پایهٔ این فصل را تمام کردی. حالا متن تکمیلی و مثال دانشگاهی را بخوان.</div>';$('#beginnerNext').disabled=true;}});}
  showQuizIntro();
 }
