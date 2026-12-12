@@ -36,5 +36,7 @@ for(const file of ['index.html','styles.css','app.js','curriculum.js','question-
   assert.ok(fs.existsSync(file),'Missing offline asset '+file);
 }
 assert.ok(html.includes('id="bstDelete"'),'BST delete control missing');
+assert.ok(read('academy.js').includes('id="tool-paths"'),'Matrix path-counting lab missing');
+assert.ok(read('academy.js').includes('function matPow'),'Matrix exponentiation function missing');
 assert.ok(read('app.js').includes("$('#bstDelete')"),'BST delete handler missing');
 console.log('PASS: '+lessonKeys.length+' chapters; '+lessonKeys.reduce((n,k)=>n+quizzes[k].length,0)+' MCQs; lessons, scripts, BST control and offline cache verified.');
