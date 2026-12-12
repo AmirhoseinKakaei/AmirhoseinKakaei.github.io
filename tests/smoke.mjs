@@ -54,7 +54,7 @@ for(const file of ['app.js','curriculum.js','beginner-lessons.js','beginner-less
 }
 assert.doesNotThrow(()=>new Function(read('sw.js')),'Service worker syntax error');
 const sw=read('sw.js');
-for(const file of ['index.html','styles.css','app.js','curriculum.js','beginner-lessons.js','beginner-lessons-extra.js','question-bank.js','question-bank-extra.js','written-exercises.js','written-exercises-extra.js','academy.js','manifest.json','assets/icon.svg']) {
+for(const file of ['index.html','styles.css','app.js','curriculum.js','beginner-lessons.js','beginner-lessons-extra.js','question-bank.js','question-bank-extra.js','written-exercises.js','written-exercises-extra.js','academy.js','manifest.json','assets/icon.svg','assets/icon-192.png','assets/icon-512.png']) {
   assert.ok(sw.includes("'./"+file+"'"),'Offline cache missing '+file);
   assert.ok(fs.existsSync(file),'Missing offline asset '+file);
 }
@@ -87,6 +87,8 @@ const manifest=JSON.parse(read('manifest.json'));
 assert.equal(manifest.lang,'fa','PWA language must be Persian');
 assert.equal(manifest.dir,'rtl','PWA direction must be right-to-left');
 assert.equal(manifest.display,'standalone','PWA must support standalone display');
+assert.ok(manifest.icons.some(i=>i.sizes==='192x192'&&i.type==='image/png'),'PWA 192px PNG icon is missing');
+assert.ok(manifest.icons.some(i=>i.sizes==='512x512'&&i.type==='image/png'),'PWA 512px PNG icon is missing');
 assert.ok(html.includes('user-scalable=yes')&&html.includes('maximum-scale=5'),'Mobile pinch zoom must remain enabled');
 assert.ok(!/(?:src|href)="https?:\/\//.test(html),'The site must not require external scripts, styles or images');
 assert.equal((html.match(/<section\b/g)||[]).length,(html.match(/<\/section>/g)||[]).length,'HTML section tags must be balanced');
