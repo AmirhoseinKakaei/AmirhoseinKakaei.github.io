@@ -75,4 +75,8 @@ assert.ok(read('academy.js').includes('a=out.reverse()'),'Heap Sort must return 
 assert.ok(read('academy.js').includes('const costTable='),'Matrix-chain cost table is missing');
 assert.ok(read('academy.js').includes('مشاهدهٔ مراحل تغییر آرایه'),'Sorting step trace is missing');
 assert.ok(read('app.js').includes("$('#bstDelete')"),'BST delete handler missing');
+
+assert.ok(html.includes('id="mockExamStart"')&&html.includes('id="mockExamCount"'),'Comprehensive exam controls are missing');
+assert.ok(read('academy.js').includes('function startMockExam')&&read('academy.js').includes('function finishMockExam'),'Comprehensive timed exam logic is missing');
+assert.ok(read('styles.css').includes('.mock-exam-options'),'Comprehensive exam styling is missing');
 console.log('PASS: '+lessonKeys.length+' chapters; '+lessonKeys.reduce((n,k)=>n+quizzes[k].length,0)+' MCQs; '+lessonKeys.reduce((n,k)=>n+written[k].length,0)+' worked written exercises; lessons, scripts, BST control and offline cache verified.');
