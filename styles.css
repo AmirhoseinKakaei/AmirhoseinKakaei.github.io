@@ -32,3 +32,31 @@
 .heap-levels{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.heap-levels span{display:flex;flex-direction:column;align-items:center;min-width:54px;padding:8px;background:#211b39;border:1px solid #65518f;border-radius:9px}.heap-levels b{font-size:17px;color:#d9c8ff}.heap-levels small{font-size:9px;color:#a89cbe}
 .linked-node{display:inline-flex;align-items:center;justify-content:center;min-width:42px;padding:8px 11px;background:#30224e;border:1px solid #a88aff;border-radius:9px;color:#f2eaff}.linked-arrow{display:inline-block;margin:0 8px;color:#a88aff}.linked-null{font-size:10px;color:#9e94b8;margin:0 8px}
 @media(max-width:680px){.deep-options{grid-template-columns:1fr}.extra-panel{padding:12px}.tool-row label{flex:1;min-width:115px}.extra-tabs{overflow-x:auto;flex-wrap:nowrap}.extra-tabs button{white-space:nowrap}.deep-lesson{font-size:12px}}
+
+/* آموزش مرحله‌ای برای یادگیری از صفر */
+.beginner-tutor{margin:0 0 28px;padding:20px;border:1px solid #9c7bff55;border-radius:16px;background:radial-gradient(circle at 90% 0%,#302052 0,#17142b 48%,#111023 100%);box-shadow:0 18px 55px #0005}
+.beginner-top{display:flex;justify-content:space-between;gap:12px;color:#bba5ff;font-size:11px}
+.beginner-tutor>h3{font-size:21px;color:#f3edff;margin:10px 0 5px}
+.beginner-intro{font-size:13px;color:#c2b8d8;margin:0 0 15px;line-height:2.2}
+.beginner-progress{height:5px;border-radius:9px;background:#39304e;overflow:hidden;margin:12px 0 20px}
+.beginner-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9b7bff,#6edce9);transition:width .25s}
+.beginner-step-title{font-size:18px;color:#fff;margin:12px 0}
+.beginner-card,.beginner-check{padding:14px 16px;border:1px solid #ffffff13;background:#ffffff06;border-radius:11px;margin:10px 0}
+.beginner-card b,.beginner-check>b{color:#d8c8ff;font-size:12px}
+.beginner-card p,.beginner-check p{color:#d0c9df;font-size:13px;line-height:2.25;margin:6px 0 0;overflow-wrap:anywhere}
+.beginner-action{border-right:3px solid #6edce9}.beginner-why{border-right:3px solid #e8ad70;background:#e8ad700a}.beginner-result{border-right:3px solid #65d9ad}
+.beginner-check{background:#0d0b1d;border-color:#a88aff44}
+#beginnerAnswer{padding:10px 12px;margin-top:10px;border-radius:8px;background:#16382f;color:#c9f5e2}
+.beginner-controls{display:flex;justify-content:space-between;gap:10px;margin-top:15px}
+.beginner-note{font-size:10px;color:#9e94b8;margin:13px 0 0}
+.beginner-finish{padding:22px;border-radius:12px;background:#153b35;color:#d4ffed;line-height:2}
+@media(max-width:680px){
+ .beginner-tutor{padding:14px;margin-inline:-2px}
+ .beginner-tutor>h3{font-size:18px}
+ .beginner-intro,.beginner-card p,.beginner-check p{font-size:13px;line-height:2.15}
+ .beginner-card,.beginner-check{padding:12px}
+ .lesson-sheet{width:100%;max-height:calc(100dvh - 16px);padding:24px 14px}
+ .lesson-modal{padding:8px}
+ .lesson-sheet h2{padding-left:22px;line-height:1.8}
+ .deep-lesson{font-size:13px}
+}
