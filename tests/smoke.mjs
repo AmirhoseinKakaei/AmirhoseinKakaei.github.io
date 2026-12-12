@@ -39,7 +39,7 @@ for(const key of lessonKeys){
   assert.ok(lessons[key].sections.every(s=>s.length===2),key+' has a malformed lesson section');
 }
 
-const normalizeQuestion=s=>String(s).toLowerCase().replace(/\\s/g,'').replace(/[؟?!،,.;:]/g,'');
+const normalizeQuestion=s=>String(s).toLowerCase().replace(/\s/g,'').replace(/[؟?!،,.;:]/g,'');
 const quizQuestionTexts=lessonKeys.flatMap(k=>quizzes[k].map(q=>normalizeQuestion(q[0])));
 assert.equal(new Set(quizQuestionTexts).size,quizQuestionTexts.length,'Question bank contains duplicate question texts');
 const writtenQuestionTexts=lessonKeys.flatMap(k=>written[k].map(q=>normalizeQuestion(q[0])));
