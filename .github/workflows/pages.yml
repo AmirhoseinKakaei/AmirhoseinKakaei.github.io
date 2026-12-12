@@ -25,6 +25,7 @@ jobs:
           node --check app.js
           node --check curriculum.js
           node --check beginner-lessons.js
+          node --check beginner-lessons-extra.js
           node --check question-bank.js
           node --check question-bank-extra.js
           node --check written-exercises.js
