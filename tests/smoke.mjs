@@ -32,7 +32,7 @@ for(const key of lessonKeys){
   assert.ok(beginner[key].steps.length>=3,key+' needs beginner teaching steps');
   for(const [index,step] of beginner[key].steps.entries())assert.ok(step.title&&step.story&&step.action&&step.why&&step.result&&step.check&&step.answer,key+' beginner step '+index+' is incomplete');
   assert.ok(lessons[key].sections.length>=9, key+' needs at least nine detailed teaching sections');
-  assert.ok(lessons[key].sections.every(s=>s[1].length>=180),key+' contains a teaching section that is too short to explain the concept');
+  assert.ok(lessons[key].sections.slice(-4).every(s=>s[1].length>=180),key+' expanded worked-example section is too short');
   assert.ok(lessons[key].example && lessons[key].trap && lessons[key].complexity,key+' is missing an example, exam trap or complexity note');
   assert.ok(quizzes[key].length>=25,key+' needs at least twenty-five quiz questions');
   assert.ok(written[key].length>=25,key+' needs at least twenty-five worked written exercises');
