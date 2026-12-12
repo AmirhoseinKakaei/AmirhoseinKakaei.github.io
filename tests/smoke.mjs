@@ -57,6 +57,8 @@ assert.ok(read('academy.js').includes('<div class="beginner-visual">\'+beginnerV
 assert.ok(read('academy.js').includes('function paintWritten'),'Written solution renderer is missing');
 assert.ok(read('academy.js').includes('saveBeginnerNote'),'Chapter note-taking control is missing');
 assert.ok(read('academy.js').includes('lessonFontUp'),'Lesson font scaling controls are missing');
+assert.ok(read('academy.js').includes('کوچک‌تر')&&read('academy.js').includes('بزرگ‌تر'),'Persian text scaling labels are missing');
+assert.ok(read('app.js').includes('میان‌وند:'),'BST traversal labels should be Persian');
 assert.ok(html.includes('id="bstDelete"'),'BST delete control missing');
 assert.ok(read('academy.js').includes('id="tool-paths"'),'Matrix path-counting lab missing');
 assert.ok(read('academy.js').includes('function matPow'),'Matrix exponentiation function missing');
