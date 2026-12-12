@@ -32,12 +32,19 @@ for(const key of lessonKeys){
   for(const [index,step] of beginner[key].steps.entries())assert.ok(step.title&&step.story&&step.action&&step.why&&step.result&&step.check&&step.answer,key+' beginner step '+index+' is incomplete');
   assert.ok(lessons[key].sections.length>=5, key+' needs at least five teaching sections');
   assert.ok(lessons[key].example && lessons[key].trap && lessons[key].complexity,key+' is missing an example, exam trap or complexity note');
-  assert.ok(quizzes[key].length>=20,key+' needs at least twenty quiz questions');
-  assert.ok(written[key].length>=20,key+' needs at least twenty worked written exercises');
+  assert.ok(quizzes[key].length>=25,key+' needs at least twenty-five quiz questions');
+  assert.ok(written[key].length>=25,key+' needs at least twenty-five worked written exercises');
   for(const [i,x] of written[key].entries())assert.ok(x[0]&&x[1]&&x[1].length>40,key+' written exercise '+i+' needs a worked solution');
   for(const q of quizzes[key]) { assert.equal(q[1].length,4,key+' has a malformed multiple-choice question'); assert.ok(Number.isInteger(q[2]) && q[2]>=0 && q[2]<4,key+' has an invalid answer index'); }
   assert.ok(lessons[key].sections.every(s=>s.length===2),key+' has a malformed lesson section');
 }
+
+const normalizeQuestion=s=>String(s).toLowerCase().replace(/\\s/g,'').replace(/[؟?!،,.;:]/g,'');
+const quizQuestionTexts=lessonKeys.flatMap(k=>quizzes[k].map(q=>normalizeQuestion(q[0])));
+assert.equal(new Set(quizQuestionTexts).size,quizQuestionTexts.length,'Question bank contains duplicate question texts');
+const writtenQuestionTexts=lessonKeys.flatMap(k=>written[k].map(q=>normalizeQuestion(q[0])));
+assert.equal(new Set(writtenQuestionTexts).size,writtenQuestionTexts.length,'Written exercise bank contains duplicate prompts');
+
 const lessonButtons=[...html.matchAll(/data-lesson="([^"]+)"/g)].map(x=>x[1]);
 for(const key of lessonButtons)assert.ok(lessons[key],'Missing lesson content for '+key);
 for(const file of ['app.js','curriculum.js','beginner-lessons.js','beginner-lessons-extra.js','question-bank.js','question-bank-extra.js','written-exercises.js','written-exercises-extra.js','academy.js']){
