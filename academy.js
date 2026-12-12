@@ -48,10 +48,10 @@ function quizNext(){
  answered=false;const item=q[qi];$('#deepQuizCount').textContent=fa(qi+1)+' / '+fa(q.length);
  $('#deepQuizQuestion').innerHTML='<h4>'+esc(item[0])+'</h4><div class="deep-options">'+item[1].map((x,i)=>'<button type="button" data-choice="'+i+'">'+esc(x)+'</button>').join('')+'</div>';
  $('#deepQuizFeedback').textContent='';$('#deepQuizNext').textContent=qi===q.length-1?'نمایش نتیجه':'سؤال بعدی';
- $$('#deepQuizQuestion [data-choice]').forEach(b=>b.addEventListener('click',()=>{
+ qAll('#deepQuizQuestion [data-choice]').forEach(b=>b.addEventListener('click',()=>{
   if(answered)return;answered=true;const chosen=+b.dataset.choice,correct=item[2];
   if(chosen===correct)score++;
-  $$('#deepQuizQuestion [data-choice]').forEach((x,i)=>{x.disabled=true;if(i===correct)x.classList.add('is-correct');if(i===chosen&&chosen!==correct)x.classList.add('is-wrong')});
+  qAll('#deepQuizQuestion [data-choice]').forEach((x,i)=>{x.disabled=true;if(i===correct)x.classList.add('is-correct');if(i===chosen&&chosen!==correct)x.classList.add('is-wrong')});
   $('#deepQuizFeedback').textContent=(chosen===correct?'درست است. ':'پاسخ درست: '+item[1][correct]+'. ')+item[3];
   $('#deepQuizNext').textContent=qi===q.length-1?'نمایش نتیجه':'سؤال بعدی';
  }));
@@ -71,7 +71,7 @@ extra.innerHTML='<div class="section-heading"><div><div class="eyebrow">کارگ
 '<div class="extra-panel hidden" id="tool-list"><div class="tool-row"><label>مقدار گره<input id="listValue" type="number" placeholder="عدد"></label><button class="btn btn-primary btn-small" id="listAdd">افزودن انتها</button><button class="btn btn-ghost btn-small" id="listDelete">حذف مقدار</button><button class="btn btn-ghost btn-small" id="listFind">جست‌وجو</button><button class="btn btn-ghost btn-small" id="listClear">پاک‌کردن</button></div><div id="listView" class="tool-result">لیست خالی است.</div></div>'+
 '<div class="extra-panel hidden" id="tool-sort"><div class="tool-row"><label>اعداد (با کاما)<input id="sortValues" value="8,3,7,4,9,2,6" dir="ltr"></label><label>روش<select id="sortMethod"><option value="bubble">حبابی</option><option value="insertion">درجی</option><option value="merge">ادغامی</option><option value="quick">سریع</option><option value="heap">هرمی</option></select></label><button class="btn btn-primary btn-small" id="sortRun">مرتب‌سازی</button></div><div id="sortResult" class="tool-result">اعداد را وارد و اجرا کن.</div></div>';
 const practice=$('#practice');if(practice)practice.parentNode.insertBefore(extra,practice);
-$$('.extra-tabs button').forEach(b=>b.addEventListener('click',()=>{$$('.extra-tabs button').forEach(x=>x.classList.toggle('active',x===b));$$('.extra-panel').forEach(p=>p.classList.toggle('hidden',p.id!=='tool-'+b.dataset.tool))}));
+qAll('.extra-tabs button').forEach(b=>b.addEventListener('click',()=>{qAll('.extra-tabs button').forEach(x=>x.classList.toggle('active',x===b));qAll('.extra-panel').forEach(p=>p.classList.toggle('hidden',p.id!=='tool-'+b.dataset.tool))}));
 const adj={A:['B','C'],B:['A','D','E'],C:['A','F'],D:['B'],E:['B','F'],F:['C','E']};
 const names=Object.keys(adj);
 $('#graphMatrix').innerHTML='<div class="matrix-scroll"><table class="adj-table"><tr><th></th>'+names.map(n=>'<th>'+n+'</th>').join('')+'</tr>'+names.map(n=>'<tr><th>'+n+'</th>'+names.map(m=>'<td>'+(+adj[n].includes(m))+'</td>').join('')+'</tr>').join('')+'</table></div>';
