@@ -128,5 +128,75 @@ else {const h=[];for(const x of a){h.push(x);let i=h.length-1;while(i>0){const p
 const complexity={bubble:'بدترین Θ(n²)، بهترین Θ(n) با توقف زودهنگام',insertion:'بدترین Θ(n²)، بهترین Θ(n)',merge:'Θ(n log n) در همهٔ حالت‌ها',quick:'میانگین Θ(n log n)، بدترین Θ(n²)',heap:'Θ(n log n) در بدترین حالت'}[method];
 $('#sortResult').innerHTML='<b>ورودی:</b> '+original.map(fa).join('، ')+'<br><b>خروجی مرتب:</b> '+a.map(fa).join('، ')+'<br><b>مقایسه‌های ثبت‌شده:</b> '+fa(comps)+' · <b>جابه‌جایی/انتقال:</b> '+fa(swaps)+'<br><b>پیچیدگی نظری:</b> '+complexity+'<details class="tool-trace"><summary>مشاهدهٔ مراحل تغییر آرایه</summary><ol>'+steps.map(x=>'<li>'+x+'</li>').join('')+'</ol></details>';
 });
+
+/* آزمون جامع زمان‌دار و متوازن از تمام فصل‌ها */
+(()=>{
+const chapterNames={math:'ریاضی پایه',recursion:'بازگشت',master:'حل روابط بازگشتی',trees:'درخت، BST و Heap',list:'لیست پیوندی',graphs:'گراف و پیمایش',mst:'درخت پوشای کمینه',matrix:'زنجیرهٔ ماتریس',catalan:'اعداد کاتالان',paths:'شمارش مسیر',sorting:'مرتب‌سازی',exam:'مهارت امتحان'};
+let mockQuestions=[],mockAnswers={},mockIndex=0,mockDeadline=0,mockTimer=null,mockFinished=false,mockDuration=0;
+const shuffleMock=a=>{const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;};
+function startMockExam(){
+ clearInterval(mockTimer);mockTimer=null;mockFinished=false;mockAnswers={};mockIndex=0;
+ const count=Number($('#mockExamCount').value),minutes=Number($('#mockExamMinutes').value);
+ const keys=Object.keys(bank).filter(k=>Array.isArray(bank[k])&&bank[k].length);
+ const pools=Object.fromEntries(keys.map(k=>[k,shuffleMock(bank[k])]));
+ mockQuestions=[];
+ while(mockQuestions.length<count){
+  for(const key of shuffleMock(keys)){
+   if(mockQuestions.length>=count)break;
+   if(pools[key].length)mockQuestions.push({key,item:pools[key].pop()});
+  }
+ }
+ mockQuestions=shuffleMock(mockQuestions);
+ mockDuration=minutes*60;mockDeadline=Date.now()+mockDuration*1000;
+ $('#mockExamPanel').classList.remove('hidden');$('#mockExamLive').classList.remove('hidden');$('#mockExamResult').classList.add('hidden');
+ $('#mockExamStart').textContent='شروع دوباره با تنظیمات فعلی';
+ renderMockQuestion();updateMockClock();
+ mockTimer=setInterval(updateMockClock,1000);
+}
+function updateMockClock(){
+ if(!mockDeadline)return;
+ const left=Math.max(0,Math.ceil((mockDeadline-Date.now())/1000));
+ $('#mockExamClock').textContent=fa(Math.floor(left/60))+':'+fa(String(left%60).padStart(2,'0'));
+ if(left===0)finishMockExam(true);
+}
+function renderMockQuestion(){
+ const entry=mockQuestions[mockIndex];if(!entry)return;
+ const item=entry.item,chosen=mockAnswers[mockIndex];
+ $('#mockExamProgress').textContent='سؤال '+fa(mockIndex+1)+' از '+fa(mockQuestions.length)+' · '+chapterNames[entry.key];
+ $('#mockExamProgressBar').style.width=((mockIndex+1)/mockQuestions.length*100)+'%';
+ $('#mockExamQuestion').innerHTML='<h4>'+esc(item[0])+'</h4><div class="mock-exam-options">'+item[1].map((option,i)=>'<button type="button" data-mock-choice="'+i+'" class="'+(chosen===i?'selected':'')+'"><span>'+fa(i+1)+'</span>'+esc(option)+'</button>').join('')+'</div>';
+ qAll('#mockExamQuestion [data-mock-choice]').forEach(button=>button.addEventListener('click',()=>{
+  if(mockFinished)return;
+  mockAnswers[mockIndex]=Number(button.dataset.mockChoice);
+  qAll('#mockExamQuestion [data-mock-choice]').forEach((b,i)=>b.classList.toggle('selected',i===mockAnswers[mockIndex]));
+ }));
+ $('#mockExamPrev').disabled=mockIndex===0;
+ $('#mockExamNext').textContent=mockIndex===mockQuestions.length-1?'ثبت آزمون و دیدن نتیجه':'سؤال بعدی';
+}
+function finishMockExam(timeExpired=false){
+ if(mockFinished||!mockQuestions.length)return;
+ mockFinished=true;clearInterval(mockTimer);mockTimer=null;
+ const correct=mockQuestions.reduce((n,x,i)=>n+(mockAnswers[i]===x.item[2]?1:0),0);
+ const total=mockQuestions.length,score=Math.round(correct*300/total),answered=Object.keys(mockAnswers).length;
+ const elapsed=Math.min(mockDuration,Math.floor((Date.now()-(mockDeadline-mockDuration*1000))/1000));
+ const history=safeRead('algoMockExamHistory',[]);
+ history.unshift({date:new Date().toISOString(),total,correct,answered,score,elapsed});
+ localStorage.setItem('algoMockExamHistory',JSON.stringify(history.slice(0,10)));
+ let review='<div class="mock-exam-review"><h4>بررسی پاسخ‌ها</h4>';
+ mockQuestions.forEach((entry,i)=>{
+  const item=entry.item,selected=mockAnswers[i],right=item[2];
+  review+='<details><summary>سؤال '+fa(i+1)+' · '+(selected===right?'درست':selected===undefined?'بی‌پاسخ':'نادرست')+' · '+esc(item[0])+'</summary><p><b>پاسخ تو:</b> '+(selected===undefined?'بی‌پاسخ':esc(item[1][selected]))+'</p><p><b>پاسخ درست:</b> '+esc(item[1][right])+'</p><p>'+esc(item[3])+'</p></details>';
+ });
+ review+='</div>';
+ $('#mockExamLive').classList.add('hidden');
+ $('#mockExamResult').classList.remove('hidden');
+ $('#mockExamResult').innerHTML='<div class="mock-exam-result-head"><span>نتیجهٔ آزمون جامع</span><b>'+fa(score)+' از ۳۰۰</b></div><div class="mock-exam-result-stats"><div><b>'+fa(correct)+' از '+fa(total)+'</b><small>پاسخ درست</small></div><div><b>'+fa(answered)+'</b><small>پاسخ داده‌شده</small></div><div><b>'+fa(total-answered)+'</b><small>بی‌پاسخ</small></div></div><p>'+(timeExpired?'زمان آزمون تمام شد. ':'آزمون با موفقیت ثبت شد. ')+'برای هر سؤال، پاسخ درست و توضیح آن را در پایین ببین.</p>'+review+'<button type="button" class="btn btn-primary" id="mockExamAgain">شروع آزمون تازه</button>';
+ $('#mockExamAgain').addEventListener('click',startMockExam);
+}
+$('#mockExamStart').addEventListener('click',startMockExam);
+$('#mockExamPrev').addEventListener('click',()=>{if(mockIndex>0){mockIndex--;renderMockQuestion();}});
+$('#mockExamNext').addEventListener('click',()=>{if(mockIndex===mockQuestions.length-1)finishMockExam(false);else{mockIndex++;renderMockQuestion();}});
+})();
+
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();
