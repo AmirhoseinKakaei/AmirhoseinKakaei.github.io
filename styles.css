@@ -87,3 +87,9 @@
 .written-answer b{display:block;margin:10px 0;color:#9ce7dc}
 .written-answer p{margin:0;white-space:normal}
 @media(max-width:600px){.written-heading{align-items:flex-start}.written-heading button{width:100%}.written-solution summary{padding:12px;font-size:.94rem}.written-answer{padding:4px 13px 14px}}
+
+/* نمایش دلیل اجرای عملیات در آزمایشگاه‌ها */
+.tool-trace{margin-top:14px;padding:10px 12px;border:1px solid rgba(169,138,255,.2);border-radius:12px;background:rgba(169,138,255,.055)}
+.tool-trace summary{cursor:pointer;color:#cbbaff;font-weight:700;line-height:1.9}
+.tool-trace ol{margin:10px 0 0;padding-right:24px;line-height:2;color:var(--text,#eee)}
+.tool-trace li{padding:3px 0}
