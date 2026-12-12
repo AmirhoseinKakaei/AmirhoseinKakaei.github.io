@@ -60,3 +60,7 @@
  .lesson-sheet h2{padding-left:22px;line-height:1.8}
  .deep-lesson{font-size:13px}
 }
+
+.beginner-visual{margin:12px 0 18px;padding:8px 10px;border:1px solid #ffffff16;border-radius:12px;background:linear-gradient(145deg,#0d0b1c,#17142b);overflow:hidden}
+.beginner-visual svg{display:block;width:100%;height:auto;max-height:210px}
+@media(max-width:680px){.beginner-visual{margin-inline:-4px;padding:5px}.beginner-visual svg{min-height:120px}.beginner-step-title{font-size:16px}}
