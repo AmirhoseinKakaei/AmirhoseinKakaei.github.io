@@ -3,14 +3,17 @@ const $=s=>document.querySelector(s), qAll=s=>[...document.querySelectorAll(s)],
 const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
 const safeRead=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v??f}catch(_){return f}};
 const bank=window.ACADEMY_QUIZZES||{}, lessons=window.ACADEMY_CURRICULUM||{};Object.keys(window.ACADEMY_QUIZZES_EXTRA||{}).forEach(k=>{bank[k]=[...(bank[k]||[]),...window.ACADEMY_QUIZZES_EXTRA[k]]});
-let currentKey=null,qi=0,score=0,answered=false,started=false,finished=false;
+let currentKey=null,qi=0,score=0,answered=false,started=false,finished=false,beginnerIndex=0;
+const beginner=window.ACADEMY_BEGINNER||{};
+function beginnerMarkup(key){const d=beginner[key];if(!d||!d.steps)return '';return '<section class="beginner-tutor"><div class="beginner-top"><span>مسیر یادگیری از صفر مطلق</span><span id="beginnerProgress"></span></div><h3>'+esc(d.title)+'</h3><p class="beginner-intro">'+esc(d.intro)+'</p><div class="beginner-progress"><i id="beginnerProgressBar"></i></div><div id="beginnerStage"></div><div class="beginner-controls"><button type="button" class="btn btn-ghost btn-small" id="beginnerPrev">گام قبلی</button><button type="button" class="btn btn-primary btn-small" id="beginnerNext">گام بعدی</button></div><p class="beginner-note">هر مرحله توضیح می‌دهد چه شد و چرا شد. تا نفهمیدی جلو نرو.</p></section>';}
+function paintBeginner(){const d=beginner[currentKey];if(!d||!d.steps)return;const st=d.steps[beginnerIndex];$('#beginnerProgress').textContent='گام '+fa(beginnerIndex+1)+' از '+fa(d.steps.length);$('#beginnerProgressBar').style.width=((beginnerIndex+1)/d.steps.length*100)+'%';$('#beginnerStage').innerHTML='<div class="beginner-step-title">'+esc(st.title)+'</div><div class="beginner-card"><b>اول تصورش کن</b><p>'+esc(st.story)+'</p></div><div class="beginner-card beginner-action"><b>حالا چه اتفاقی می‌افتد؟</b><p>'+esc(st.action)+'</p></div><div class="beginner-card beginner-why"><b>چرا این اتفاق افتاد؟</b><p>'+esc(st.why)+'</p></div><div class="beginner-card beginner-result"><b>پس نتیجه چیست؟</b><p>'+esc(st.result)+'</p></div><div class="beginner-check"><b>خودت امتحان کن</b><p>'+esc(st.check)+'</p><button type="button" class="btn btn-ghost btn-small" id="beginnerReveal">نمایش پاسخ و دلیل</button><p id="beginnerAnswer" hidden>'+esc(st.answer)+'</p></div>';$('#beginnerPrev').disabled=beginnerIndex===0;$('#beginnerNext').textContent=beginnerIndex===d.steps.length-1?'پایان آموزش پایه':'گام بعدی';$('#beginnerReveal').addEventListener('click',()=>{$('#beginnerAnswer').hidden=false;$('#beginnerReveal').disabled=true;$('#beginnerReveal').textContent='پاسخ را دیدی';});}
 function renderLesson(key){
  const d=lessons[key]; if(!d)return;
- currentKey=key; qi=0;score=0;answered=false;started=false;finished=false;
+ currentKey=key; qi=0;score=0;answered=false;started=false;finished=false;beginnerIndex=0;
  $('#lessonTitle').textContent=d.title;
  const sections=d.sections.map((s,i)=>'<section class="deep-section"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></section>').join('');
  const q=(bank[key]||[]);
- $('#lessonBody').innerHTML='<div class="deep-lesson">'+sections+
+ $('#lessonBody').innerHTML=beginnerMarkup(key)+'<div class="deep-lesson">'+sections+
  '<div class="deep-example"><b>مثال حل‌شده</b><p>'+esc(d.example||'')+'</p></div>'+
  '<div class="deep-trap"><b>دام امتحانی</b><p>'+esc(d.trap||'')+'</p></div>'+
  '<div class="deep-complexity"><b>خلاصهٔ پیچیدگی</b><p>'+esc(d.complexity||'')+'</p></div>'+
@@ -22,6 +25,7 @@ function renderLesson(key){
  $('#lessonComplete').textContent='علامت‌گذاری به‌عنوان مطالعه‌شده ✓';
  $('#lessonModal').classList.remove('hidden');
  $('#deepQuizNext').addEventListener('click',quizNext);
+ if(beginner[key]&&beginner[key].steps){paintBeginner();$('#beginnerPrev').addEventListener('click',()=>{if(beginnerIndex>0){beginnerIndex--;paintBeginner();}});$('#beginnerNext').addEventListener('click',()=>{if(beginnerIndex<beginner[key].steps.length-1){beginnerIndex++;paintBeginner();}else{$('#beginnerStage').innerHTML='<div class="beginner-finish">آفرین؛ آموزش پایهٔ این فصل را تمام کردی. حالا متن تکمیلی و مثال دانشگاهی را بخوان.</div>';$('#beginnerNext').disabled=true;}});}
  showQuizIntro();
 }
 const written={
