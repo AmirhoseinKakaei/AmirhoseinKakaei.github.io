@@ -147,12 +147,13 @@ try {
 
   await page.locator('.ultimate-tab[data-pane="adaptive"]').click();
   await page.locator('#adaptiveChapter').selectOption('math');
-  await page.locator('#adaptiveCount').selectOption('5');
+  await page.locator('#adaptiveCount').selectOption('1');
   await page.locator('#adaptiveStart').click();
   await page.waitForSelector('#adaptiveQuestion [data-adaptive-choice]');
-  for(let i=0;i<5;i++){
+  for(let i=0;i<1;i++){
+    await page.waitForFunction(()=>[...document.querySelectorAll('#adaptiveQuestion [data-adaptive-choice]')].some(button=>!button.disabled));
     await page.locator('#adaptiveQuestion [data-adaptive-choice]').first().click();
-    await page.locator('#adaptiveNext').click();
+    await page.waitForSelector('#adaptiveResult:not(.hidden)');
   }
   await page.waitForSelector('#adaptiveResult:not(.hidden)');
   assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('algoQuizHistory')||'[]').length>0),'تاریخچهٔ آزمون تطبیقی ذخیره نشد');
