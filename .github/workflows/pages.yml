@@ -32,8 +32,9 @@ jobs:
           node --check written-exercises.js
           node --check written-exercises-extra.js
           node --check academy.js
-          node --check sw.js
-      - name: Run curriculum and offline smoke tests
+          node --check cloud-sync.js
+          node --input-type=module --check < worker.js
+      - name: Run curriculum and feature smoke tests
         run: node tests/smoke.mjs
       - name: Check browser test syntax
         run: node --check tests/browser.mjs
@@ -41,7 +42,7 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
-      - name: Run desktop, mobile and offline browser tests
+      - name: Run desktop, mobile and account browser tests
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/algo-academy-http.log 2>&1 &
           SERVER_PID=$!

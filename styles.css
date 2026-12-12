@@ -131,19 +131,6 @@
 @media(max-width:640px){.mock-exam-heading{align-items:flex-start}.mock-exam-options{grid-template-columns:1fr}.mock-exam-settings label{flex:1 1 130px}.mock-exam-settings .btn{width:100%}.mock-exam-result-stats{gap:7px}.mock-exam-result-stats div{padding:10px}.mock-exam-result-stats b{font-size:17px}}
 
 
-/* بخش نصب وب‌اپ */
-.install-guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(22px,5vw,64px);align-items:center;margin-top:clamp(30px,6vw,76px);margin-bottom:clamp(30px,6vw,76px);padding:clamp(22px,4vw,42px);border:1px solid rgba(169,138,255,.22);border-radius:24px;background:linear-gradient(130deg,rgba(49,35,82,.78),rgba(17,15,32,.92));box-shadow:0 24px 70px rgba(0,0,0,.18)}
-.install-copy h2{margin:8px 0 12px;font-size:clamp(25px,3vw,38px)}
-.install-copy p{max-width:500px;color:var(--muted);line-height:2}
-.install-copy small{display:block;margin-top:12px;color:#b8adcf;line-height:1.9}
-#installAppBtn[hidden]{display:none}
-.install-steps{display:grid;gap:10px}
-.install-steps>div{padding:14px 16px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.035)}
-.install-steps b{color:#d8c8ff}
-.install-steps p{margin:5px 0 0;color:var(--muted);line-height:1.9;font-size:13px}
-@media(max-width:760px){.install-guide{grid-template-columns:1fr;padding:20px;border-radius:18px}.install-copy h2{font-size:26px}.install-steps p{font-size:12px}}
-
-
 /* جلوگیری از بیرون‌زدگی تزئینات و مدارهای گرافیکی در نمایشگر باریک */
 html,body{overflow-x:hidden}
 @media(max-width:680px){
@@ -153,3 +140,33 @@ html,body{overflow-x:hidden}
  .orbit-one{width:280px;height:190px}
  .orbit-two{width:310px;height:220px}
 }
+
+
+/* حساب ابری، مأموریت‌ها و نسخهٔ پشتیبان */
+.account-section{padding-top:34px;padding-bottom:42px}
+.account-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.account-card{background:linear-gradient(145deg,#17142c,#100e20);border:1px solid #39304f;border-radius:22px;padding:24px;box-shadow:0 18px 55px #0002}
+.account-card h3{margin:0 0 8px;font-size:19px}.muted{color:#a59dbb;font-size:13px;line-height:1.9}
+.account-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.account-fields label{display:grid;gap:7px;color:#c8c0dc;font-size:12px}
+.account-fields input{width:100%;min-width:0;background:#0b0a17;border:1px solid #403653;color:#fff;border-radius:11px;padding:12px;font:inherit;direction:ltr;text-align:left}
+.account-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.account-message{min-height:24px;color:#b9a8ed;font-size:12px;line-height:1.8}
+.import-label{cursor:pointer;display:inline-flex;align-items:center}
+.account-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.account-stats>div{background:#0c0a19;border:1px solid #332a48;border-radius:14px;padding:14px 8px;text-align:center}
+.account-stats b{display:block;color:#d4c2ff;font-size:23px}.account-stats small{display:block;color:#aaa1bf;font-size:11px;margin-top:5px}
+.feature-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.feature-strip>div{background:#151229;border:1px solid #342b4b;border-radius:17px;padding:18px}
+.feature-strip>div>span{color:#b79aff;font-size:21px}.feature-strip b{display:block;margin:8px 0;font-size:14px}
+.feature-strip p{color:#a9a1bd;font-size:12px;line-height:1.8;min-height:42px}
+.feature-strip a{font-size:12px;color:#c9b5ff}.feature-strip button{font-size:11px}
+#syncState{white-space:nowrap}.btn:disabled{opacity:.55;cursor:wait}
+@media(max-width:760px){.account-grid{grid-template-columns:1fr}.feature-strip{grid-template-columns:1fr 1fr}.account-fields{grid-template-columns:1fr}.account-section .section-heading{align-items:flex-start;gap:12px}}
+@media(max-width:420px){.feature-strip{grid-template-columns:1fr}.account-card{padding:17px}.account-actions .btn{flex:1}}
+
+.profile-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+.profile-tools label{display:flex;align-items:center;gap:8px;color:#c8c0dc;font-size:12px}
+.profile-tools select{background:#100e20;color:#eee;border:1px solid #403653;border-radius:10px;padding:9px}
+.profile-avatar{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#a98aff,#6245d7);font-size:22px;box-shadow:0 7px 25px #805bff33}
+body.focus-mode .ambient,body.focus-mode .hero,body.focus-mode .stats,body.focus-mode .feature-strip,body.focus-mode footer{display:none!important}
+body.focus-mode .topbar{opacity:.55}body.focus-mode .account-section{padding-top:12px}

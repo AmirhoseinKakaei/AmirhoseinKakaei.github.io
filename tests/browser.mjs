@@ -10,7 +10,7 @@ try {
   await page.waitForSelector('.course-card');
   assert.equal(await page.locator('.course-card').count(),12,'باید ۱۲ فصل نمایش داده شود');
   assert.ok(await page.title().then(t=>t.includes('ALGO ACADEMY')),'عنوان صفحه درست نیست');
-  assert.ok(await page.locator('#install').count(),'راهنمای نصب نمایش داده نشده است');
+  assert.ok(await page.locator('#account').count(),'بخش حساب و همگام‌سازی نمایش داده نشده است');
 
   await page.locator('.open-lesson[data-lesson="math"]').click();
   await page.waitForSelector('#lessonModal:not(.hidden)');
@@ -130,18 +130,6 @@ try {
   await page.locator('#sortRun').click();
   assert.ok((await page.locator('#sortResult').textContent()).includes('۲، ۳، ۴، ۶، ۷، ۸، ۹'),'مرتب‌سازی حبابی خروجی صعودی نادرست داد');
 
-  const registration=await page.evaluate(async()=>!!(await navigator.serviceWorker.ready).active);
-  assert.ok(registration,'Service Worker فعال نشد');
-  await page.reload({waitUntil:'networkidle'});
-  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  await page.context().setOffline(true);
-  await page.reload({waitUntil:'domcontentloaded'});
-  await page.waitForSelector('.course-card');
-  assert.equal(await page.locator('.course-card').count(),12,'صفحه در حالت آفلاین کامل بارگذاری نشد');
-  await page.locator('.open-lesson[data-lesson="math"]').click();
-  await page.waitForSelector('#lessonModal:not(.hidden)');
-  assert.ok(await page.locator('.deep-section').count()>=9,'درس‌ها در حالت آفلاین در دسترس نیستند');
-  await page.context().setOffline(false);
   await page.close();
 
   const mobile=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
@@ -158,7 +146,7 @@ try {
   await mobile.close();
 
   assert.deepEqual(errors,[],'خطای JavaScript در مرورگر: '+errors.join(' | '));
-  console.log('PASS: desktop, mobile, 12 chapters, beginner lesson, quizzes, written answers, labs, mock exam, PWA install guide and offline reload.');
+  console.log('PASS: desktop, mobile, 12 chapters, beginner lesson, quizzes, written answers, labs, mock exam, account and cloud-sync UI.');
 } finally {
   await browser.close();
 }

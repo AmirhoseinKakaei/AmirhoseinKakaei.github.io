@@ -54,16 +54,10 @@ assert.equal(new Set(writtenQuestionTexts).size,writtenQuestionTexts.length,'Wri
 
 const lessonButtons=[...html.matchAll(/data-lesson="([^"]+)"/g)].map(x=>x[1]);
 for(const key of lessonButtons)assert.ok(lessons[key],'Missing lesson content for '+key);
-for(const file of ['app.js','curriculum.js','deep-lessons-extra.js','beginner-lessons.js','beginner-lessons-extra.js','question-bank.js','question-bank-extra.js','question-explanations-extra.js','written-exercises.js','written-exercises-extra.js','academy.js']){
+for(const file of ['app.js','curriculum.js','deep-lessons-extra.js','beginner-lessons.js','beginner-lessons-extra.js','question-bank.js','question-bank-extra.js','question-explanations-extra.js','written-exercises.js','written-exercises-extra.js','academy.js','cloud-sync.js']){
   assert.ok(html.includes('src="'+file+'"'),'HTML does not load '+file);
   assert.ok(fs.existsSync(file),'Missing script '+file);
   assert.doesNotThrow(()=>new Function(read(file)),file+' syntax error');
-}
-assert.doesNotThrow(()=>new Function(read('sw.js')),'Service worker syntax error');
-const sw=read('sw.js');
-for(const file of ['index.html','styles.css','app.js','curriculum.js','deep-lessons-extra.js','beginner-lessons.js','beginner-lessons-extra.js','question-bank.js','question-bank-extra.js','question-explanations-extra.js','written-exercises.js','written-exercises-extra.js','academy.js','manifest.json','assets/icon.svg','assets/icon-192.png','assets/icon-512.png']) {
-  assert.ok(sw.includes("'./"+file+"'"),'Offline cache missing '+file);
-  assert.ok(fs.existsSync(file),'Missing offline asset '+file);
 }
 assert.ok(html.includes('src="deep-lessons-extra.js"'),'HTML does not load deep lesson expansion');
 assert.ok(html.includes('src="beginner-lessons.js"'),'HTML does not load beginner lessons');
@@ -85,9 +79,6 @@ assert.ok(read('academy.js').includes('مشاهدهٔ مراحل تغییر آر
 assert.ok(read('app.js').includes("$('#bstDelete')"),'BST delete handler missing');
 assert.ok(read('app.js').includes('function deleteBST'),'BST deletion algorithm is missing');
 
-assert.ok(html.includes('id="installAppBtn"')&&html.includes('id="installStatus"'),'PWA installation guide controls are missing');
-assert.ok(read('app.js').includes('beforeinstallprompt')&&read('app.js').includes("appinstalled"),'PWA install prompt handling is missing');
-assert.ok(read('styles.css').includes('.install-guide'),'PWA installation guide styling is missing');
 assert.ok(html.includes('id="mockExamStart"')&&html.includes('id="mockExamCount"'),'Comprehensive exam controls are missing');
 assert.ok(read('academy.js').includes('function startMockExam')&&read('academy.js').includes('function finishMockExam'),'Comprehensive timed exam logic is missing');
 assert.ok(read('styles.css').includes('.mock-exam-options'),'Comprehensive exam styling is missing');
@@ -95,14 +86,10 @@ assert.ok(read('styles.css').includes('.mock-exam-options'),'Comprehensive exam 
 for(const key of lessonKeys)for(const q of quizzes[key]){assert.ok(q[3]&&q[3].length>=28,key+' has a question without a detailed explanation');assert.equal(new Set(q[1]).size,4,key+' has duplicate answer options');}
 const staticIds=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
 assert.equal(new Set(staticIds).size,staticIds.length,'HTML contains duplicate element IDs');
-const manifest=JSON.parse(read('manifest.json'));
-assert.equal(manifest.lang,'fa','PWA language must be Persian');
-assert.equal(manifest.dir,'rtl','PWA direction must be right-to-left');
-assert.equal(manifest.display,'standalone','PWA must support standalone display');
-assert.ok(manifest.icons.some(i=>i.sizes==='192x192'&&i.type==='image/png'),'PWA 192px PNG icon is missing');
-assert.ok(manifest.icons.some(i=>i.sizes==='512x512'&&i.type==='image/png'),'PWA 512px PNG icon is missing');
 assert.ok(html.includes('user-scalable=yes')&&html.includes('maximum-scale=5'),'Mobile pinch zoom must remain enabled');
 assert.ok(!/(?:src|href)="https?:\/\//.test(html),'The site must not require external scripts, styles or images');
 assert.equal((html.match(/<section\b/g)||[]).length,(html.match(/<\/section>/g)||[]).length,'HTML section tags must be balanced');
 
-console.log('PASS: '+lessonKeys.length+' chapters; '+lessonKeys.reduce((n,k)=>n+quizzes[k].length,0)+' MCQs; '+lessonKeys.reduce((n,k)=>n+written[k].length,0)+' worked written exercises; lessons, scripts, BST control and offline cache verified.');
+assert.ok(!html.includes('manifest.json')&&!html.includes('serviceWorker')&&!html.includes('beforeinstallprompt'),'PWA hooks must be removed for website-only release');
+assert.ok(html.includes('cloud-sync.js')&&read('cloud-sync.js').includes('/sync'),'Cloud sync integration is missing');
+console.log('PASS: '+lessonKeys.length+' chapters; '+lessonKeys.reduce((n,k)=>n+quizzes[k].length,0)+' MCQs; '+lessonKeys.reduce((n,k)=>n+written[k].length,0)+' worked written exercises; lessons, scripts, BST control and cloud sync integration verified.');

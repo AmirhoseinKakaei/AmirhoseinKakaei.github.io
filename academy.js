@@ -65,7 +65,7 @@ function quizNext(){
  if(finished){qi=0;score=0;answered=false;started=true;finished=false}
  else if(!started){started=true}
  else {qi++}
- if(qi>=q.length){finished=true;$('#deepQuizQuestion').innerHTML='<h4>پایان آزمون</h4><p>امتیاز: '+fa(score)+' از '+fa(q.length)+'</p>';$('#deepQuizFeedback').textContent='نتیجه روی همین دستگاه ذخیره شد.';let all=safeRead('algoQuizScores',{});all[currentKey]={score:score,total:q.length};localStorage.setItem('algoQuizScores',JSON.stringify(all));$('#deepQuizNext').textContent='آزمون دوباره';return}
+ if(qi>=q.length){finished=true;$('#deepQuizQuestion').innerHTML='<h4>پایان آزمون</h4><p>امتیاز: '+fa(score)+' از '+fa(q.length)+'</p>';$('#deepQuizFeedback').textContent='نتیجه روی همین دستگاه ذخیره شد.';let all=safeRead('algoQuizScores',{});all[currentKey]={score:score,total:q.length};localStorage.setItem('algoQuizScores',JSON.stringify(all));const reviewDates=safeRead('algoReviewDates',{});reviewDates[currentKey]=Date.now()+(score/q.length>=0.8?3:1)*86400000;localStorage.setItem('algoReviewDates',JSON.stringify(reviewDates));localStorage.setItem('algoXP',String(Number(localStorage.getItem('algoXP')||0)+score*5));$('#deepQuizNext').textContent='آزمون دوباره';return}
  answered=false;const item=q[qi];$('#deepQuizCount').textContent=fa(qi+1)+' / '+fa(q.length);
  $('#deepQuizQuestion').innerHTML='<h4>'+esc(item[0])+'</h4><div class="deep-options">'+item[1].map((x,i)=>'<button type="button" data-choice="'+i+'">'+esc(x)+'</button>').join('')+'</div>';
  $('#deepQuizFeedback').textContent='';$('#deepQuizNext').textContent=qi===q.length-1?'نمایش نتیجه':'سؤال بعدی';
@@ -198,5 +198,4 @@ $('#mockExamPrev').addEventListener('click',()=>{if(mockIndex>0){mockIndex--;ren
 $('#mockExamNext').addEventListener('click',()=>{if(mockIndex===mockQuestions.length-1)finishMockExam(false);else{mockIndex++;renderMockQuestion();}});
 })();
 
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();

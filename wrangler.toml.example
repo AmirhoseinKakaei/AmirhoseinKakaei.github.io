@@ -1,0 +1,11 @@
+name = "algo-academy-api"
+main = "worker.js"
+compatibility_date = "2026-12-12"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "algo-academy-db"
+database_id = "PASTE_YOUR_D1_DATABASE_ID_HERE"
+
+[vars]
+ALLOWED_ORIGINS = "https://amirhoseinkakaei.github.io"
